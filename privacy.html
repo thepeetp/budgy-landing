@@ -12,7 +12,7 @@
     <div class="container">
         <div class="header">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last updated: 14 November 2026</p>
+            <p class="last-updated">Last updated: 22 November 2026</p>
             <p class="last-updated"><a href="privacy-th.html" hreflang="th" lang="th">ภาษาไทย</a></p>
         </div>
 
@@ -45,6 +45,7 @@
                 <h2>2. Why we use it</h2>
                 <ul>
                     <li>To provide Budgy: sign you in, keep and show your records, work out budgets and balances, split bills, send the notifications you ask for and check your subscription.</li>
+                    <li>To email you about your account: one notice in the last three days of a free Premium trial and one after it has ended, sent to the email address on your account. Each of these emails has an unsubscribe link, which stops them at once. Emails you ask for, such as a password reset, are still sent. The emails contain no tracking image, and the only link in them that identifies you is the unsubscribe link, so Budgy does not learn whether you opened one. We send these notices on the basis of a legitimate interest, so that the end of a trial does not come as a surprise (PDPA section 24(5)), and you can object at any time (section 32). There is no switch in the app to turn them back on yet; write to support@budgy.life.</li>
                     <li>To run the AI features you turn on (section 3).</li>
                     <li>To keep Budgy secure, prevent abuse and fix errors.</li>
                     <li>To measure how Budgy is used and how people find it, so we can improve it.</li>
@@ -96,7 +97,7 @@
                     <li>Sentry: error reports, where it is enabled in your version of the app.</li>
                     <li>Apple and Google: Sign in with Apple, App Store and Google Play purchases and subscription checks.</li>
                     <li>LINE and Meta: sign-in, and message delivery for our LINE Official Account.</li>
-                    <li>An email provider, which delivers emails such as password resets.</li>
+                    <li>Amazon Web Services (Amazon SES, in Singapore): delivers Budgy's emails, which are the two trial notices (section 2) and emails you ask for, such as password resets. It receives your email address and what the email says; for a trial notice that is your name, the notice and, if you scanned any, how many slips you scanned during the trial. If an email bounces, or your mail provider reports it as spam, Amazon SES keeps the address on a list so that no more email is sent to it.</li>
                     <li>GitHub: excerpts of conversations or bug reports when we file an issue to fix a problem.</li>
                     <li>Partners: if you open a partner offer, the partner learns that you came from Budgy through an offer tracking number we add to the link, and Budgy may earn a commission. Budgy does not send partners your spending data.</li>
                     <li>People you share with: a payment link or card you send shows what you put in it (section 5).</li>
@@ -116,7 +117,7 @@
 
             <div class="section">
                 <h2>6. Transfers outside Thailand</h2>
-                <p>Budgy's servers, database and file storage are in Singapore. Google, OpenAI, AppsFlyer, Grafana Labs, Sentry, Apple, Meta, LINE and GitHub may process data in other countries, and Google says its Gemini API may store or cache data in any country where it has facilities. OpenAI's services agreement for customers outside the EEA and Switzerland is with OpenAI OpCo, LLC and is governed by the law of California. The PDPA (section 28) allows a transfer abroad where the destination has adequate protection or an exception applies, such as your consent. When you turn on AI features you consent to the transfers described in section 3 for those features. Drawing icons automatically (section 3) also runs when AI data sharing is off.</p>
+                <p>Budgy's servers, database, file storage and email delivery (Amazon SES) are in Singapore. Google, OpenAI, AppsFlyer, Grafana Labs, Sentry, Apple, Meta, LINE and GitHub may process data in other countries, and Google says its Gemini API may store or cache data in any country where it has facilities. OpenAI's services agreement for customers outside the EEA and Switzerland is with OpenAI OpCo, LLC and is governed by the law of California. The PDPA (section 28) allows a transfer abroad where the destination has adequate protection or an exception applies, such as your consent. When you turn on AI features you consent to the transfers described in section 3 for those features. Drawing icons automatically (section 3) also runs when AI data sharing is off.</p>
             </div>
 
             <div class="section">
@@ -130,6 +131,7 @@
                     <li>Usage events: 24 months, then deleted automatically. They are the record of which screens and features are used and when; they contain no text you typed. They are linked to your account and to the random installation ID the app creates, not to an advertising or device ID.</li>
                     <li>Server logs and monitoring data: held by our monitoring provider under its own settings; Budgy has not set a shorter period.</li>
                     <li>Consent choices: while the account exists. Each choice is added as a new entry, so withdrawing adds an entry and does not overwrite the earlier one.</li>
+                    <li>Trial notice emails: the record that a notice was emailed, and when, is kept with the notification in the app while the account exists; a notification that is archived is deleted 30 days later. Your choice to stop these emails: while the account exists. An address on the Amazon SES list of bounced and spam-reported addresses stays there until we remove it.</li>
                     <li>Purchase records: while the account exists, and longer where tax or accounting law requires.</li>
                 </ul>
             </div>
@@ -147,7 +149,7 @@
                 <ul>
                     <li>Access your personal data and get a copy (section 30). We answer within 30 days.</li>
                     <li>Receive it in a readable format, and ask us to send it to another controller where that is technically possible (section 31). In the app, Profile has a CSV export of your transactions.</li>
-                    <li>Object to its use (section 32).</li>
+                    <li>Object to its use (section 32). To stop the trial notice emails, use the unsubscribe link in any of them; it takes effect at once.</li>
                     <li>Ask us to erase it, destroy it or make it anonymous (section 33).</li>
                     <li>Ask us to restrict its use (section 34).</li>
                     <li>Have incorrect data corrected (section 35). Most of it you can edit in the app.</li>
