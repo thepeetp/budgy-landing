@@ -79,3 +79,12 @@ test('every phone showcase screenshot exists on disk', () => {
     assert.ok(fs.existsSync(path.join(__dirname, '..', src)), `missing showcase image: ${src}`);
   }
 });
+
+test('showcase screenshots match the phone screen ratio, so the frame crops nothing', () => {
+  const [, w, h] = html.match(/\.phone-screen \{[^}]*aspect-ratio: (\d+) \/ (\d+)/s).map(Number);
+  for (const [, src] of html.matchAll(/<img class="phone-img[^>]*src="([^"]+)"/g)) {
+    const png = fs.readFileSync(path.join(__dirname, '..', src));
+    assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h],
+      `${src}: run scripts/add-device-chrome.py on it`);
+  }
+});

@@ -486,7 +486,7 @@
   .phone {
     position: relative;
     width: 300px;
-    border-radius: 32px;
+    border-radius: 44px;
     padding: 10px;
     background: #0E0A24;
     box-shadow:
@@ -496,9 +496,9 @@
     transform: rotate(3deg);
   }
   .phone-screen {
-    /* The screenshots' own ratio (600x1298) and a shallow corner: they carry no status
-       bar, so a deeper curve cuts the back button and the tab labels. */
-    width: 100%; aspect-ratio: 600 / 1298; border-radius: 22px; overflow: hidden; position: relative; background: #F4F3F8;
+    /* The screenshots' own ratio. scripts/add-device-chrome.py gives them a status bar
+       and home indicator, so the curve cuts nothing. */
+    width: 100%; aspect-ratio: 600 / 1416; border-radius: 35px; overflow: hidden; position: relative; background: #F4F3F8;
     /* Sideways drags belong to the carousel; vertical ones still scroll the page. */
     touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
   }
