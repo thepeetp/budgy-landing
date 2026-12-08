@@ -485,8 +485,8 @@
   .phone-stage { position: relative; display: flex; justify-content: center; }
   .phone {
     position: relative;
-    width: 300px; aspect-ratio: 9/19;
-    border-radius: 44px;
+    width: 300px;
+    border-radius: 32px;
     padding: 10px;
     background: #0E0A24;
     box-shadow:
@@ -496,7 +496,9 @@
     transform: rotate(3deg);
   }
   .phone-screen {
-    width: 100%; height: 100%; border-radius: 35px; overflow: hidden; position: relative; background: #F4F3F8;
+    /* The screenshots' own ratio (600x1298) and a shallow corner: they carry no status
+       bar, so a deeper curve cuts the back button and the tab labels. */
+    width: 100%; aspect-ratio: 600 / 1298; border-radius: 22px; overflow: hidden; position: relative; background: #F4F3F8;
     /* Sideways drags belong to the carousel; vertical ones still scroll the page. */
     touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none;
   }
