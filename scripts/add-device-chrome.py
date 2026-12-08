@@ -3,7 +3,8 @@
 
 The app captures have no safe areas, so inside the page's phone frame their
 header sat under the curved corner. Run after re-capturing; framed files are
-skipped.  Usage: python3 scripts/add-device-chrome.py assets/screens/th-*.png
+skipped. Then put the new ?v= hash on each src in index.html (npm test prints it).
+Usage: python3 scripts/add-device-chrome.py assets/screens/th-*.png
 """
 import sys
 from PIL import Image, ImageDraw, ImageFilter, ImageFont

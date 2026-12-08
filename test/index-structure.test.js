@@ -76,14 +76,18 @@ test('every phone showcase screenshot exists on disk', () => {
   const srcs = [...html.matchAll(/<img class="phone-img[^>]*src="([^"]+)"/g)].map((m) => m[1]);
   assert.ok(srcs.length >= 8, `expected the showcase screens, got ${srcs.length}`);
   for (const src of srcs) {
-    assert.ok(fs.existsSync(path.join(__dirname, '..', src)), `missing showcase image: ${src}`);
+    assert.ok(fs.existsSync(path.join(__dirname, '..', src.split('?')[0])), `missing showcase image: ${src}`);
   }
 });
 
 test('showcase screenshots match the phone screen ratio, so the frame crops nothing', () => {
   const [, w, h] = html.match(/\.phone-screen \{[^}]*aspect-ratio: (\d+) \/ (\d+)/s).map(Number);
   for (const [, src] of html.matchAll(/<img class="phone-img[^>]*src="([^"]+)"/g)) {
-    const png = fs.readFileSync(path.join(__dirname, '..', src));
+    const [file, version] = src.split('?v=');
+    const png = fs.readFileSync(path.join(__dirname, '..', file));
+    // A re-shot image under its old URL stays cached on phones and no longer fits the new CSS.
+    const hash = require('node:crypto').createHash('md5').update(png).digest('hex').slice(0, 8);
+    assert.equal(version, hash, `${file}: set its src to ${file}?v=${hash}`);
     assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [w, h],
       `${src}: run scripts/add-device-chrome.py on it`);
   }
