@@ -225,3 +225,46 @@ test('phone showcase: a bare mouseenter (what iOS fires on a tap) does not freez
   assert.notEqual(await activeIndex(page), before, 'autoplay should keep going');
   await context.close();
 });
+
+const { devices } = require('playwright');
+
+/** Opens a path and records, instead of loading, any trip to a store. */
+async function openPhone(pathname, opts) {
+  const context = await browser.newContext(opts);
+  const page = await context.newPage();
+  const stores = [];
+  await context.route(/apps\.apple\.com|play\.google\.com/, (route) => {
+    stores.push(route.request().url());
+    route.fulfill({ status: 200, contentType: 'text/html', body: 'store' });
+  });
+  await page.goto(baseURL + pathname, { waitUntil: 'load' });
+  return { page, context, stores };
+}
+
+test('/get sends each phone to its own store, with the tags on Play', async () => {
+  const ios = await openPhone('get/?utm_source=tiktok&utm_medium=ads', devices['iPhone 13']);
+  await ios.page.waitForURL(/apps\.apple\.com/);
+  assert.match(ios.stores[0], /id6756961804/);
+  await ios.context.close();
+  const android = await openPhone('get/?utm_source=tiktok&utm_medium=ads', devices['Pixel 7']);
+  await android.page.waitForURL(/play\.google\.com/);
+  assert.equal(new URL(android.stores[0]).searchParams.get('referrer'), 'utm_source=tiktok&utm_medium=ads');
+  await android.context.close();
+});
+
+test('/get stays put on a computer and offers both stores', async () => {
+  const { page, context, stores } = await openPhone('get/', { viewport: { width: 1280, height: 900 } });
+  assert.equal(await page.locator('a.store').count(), 2);
+  assert.deepEqual(stores, []);
+  await context.close();
+});
+
+test('home page: the download buttons open the store on a phone, scroll on a computer', async () => {
+  const phone = await openPhone('', devices['iPhone 13']);
+  assert.match(await phone.page.getAttribute('.nav-cta', 'href'), /apps\.apple\.com/);
+  assert.deepEqual(phone.stores, []);
+  await phone.context.close();
+  const desk = await openPhone('', { viewport: { width: 1280, height: 900 } });
+  assert.equal(await desk.page.getAttribute('.nav-cta', 'href'), '#download');
+  await desk.context.close();
+});

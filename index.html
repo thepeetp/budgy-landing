@@ -1499,6 +1499,16 @@
 </footer>
 
 <script src="assets/site-logic.js?v=20260906b"></script>
+<script src="assets/get-link.js"></script>
+<script>
+  // On a phone the download buttons open the store itself instead of scrolling to the badges.
+  (function () {
+    var G = window.BudgyGet;
+    var url = G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
+    if (!url) return;
+    document.querySelectorAll('.nav-cta, .price-cta').forEach(function (a) { a.href = url; });
+  })();
+</script>
 <script>
   // ── Nav blur intensify on scroll ──
   const nav = document.getElementById('nav');
