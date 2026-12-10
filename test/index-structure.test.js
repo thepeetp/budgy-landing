@@ -124,3 +124,9 @@ test('nobody is told to screenshot a slip', () => {
   // Thai bank apps save the slip to the phone by themselves (owner, 2026-12-10).
   assert.ok(!/แคป/.test(html), 'the page asks the visitor to capture a slip');
 });
+
+test('the slip article makes no claim we cannot back', () => {
+  const post = fs.readFileSync(path.join(__dirname, '..', 'blog', 'slip-scanner-promptpay-thailand.html'), 'utf8');
+  const m = post.match(/80%|ออฟไลน์|industry benchmark|75 ล้าน|วินาที|สแกนสลิปได้ทุกเดือน/);
+  assert.equal(m, null, m && `"${m[0]}" is back`);
+});
