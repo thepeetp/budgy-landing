@@ -543,7 +543,8 @@
     position: relative; overflow: hidden; border-radius: 35px;
     aspect-ratio: 600 / 1416; background: #F4F3F8;
   }
-  .as-bank, .as-shot, .as-flash { position: absolute; inset: 0; }
+  .as-bank, .as-shot { position: absolute; inset: 0; }
+  .as-band em { margin-left: auto; font-style: normal; font-weight: 500; color: #047857; }
   .as-shot { width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: 10s linear infinite; }
   .as-reading { animation-name: asReading; }
   .as-found { animation-name: asFound; }
@@ -560,7 +561,6 @@
   .as-body { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; }
   .as-body b { font-family: var(--display); font-size: 18px; }
   .as-body span { font-size: 12px; color: var(--ink-mute); }
-  .as-flash { background: white; opacity: 0; pointer-events: none; animation: asFlash 10s linear infinite; }
   /* The card the app really shows, lifted out of the screen so it can be read. */
   .as-card {
     position: absolute; left: -14px; width: calc(100% + 28px); top: 20%;
@@ -577,7 +577,6 @@
   @keyframes asSlipA { 0%, 2% { opacity: 0; transform: translateY(18px); } 6%, 100% { opacity: 1; transform: none; } }
   @keyframes asSlipB { 0%, 11% { opacity: 0; transform: translateY(18px); } 15%, 100% { opacity: 1; transform: none; } }
   @keyframes asSlipC { 0%, 20% { opacity: 0; transform: translateY(18px); } 24%, 100% { opacity: 1; transform: none; } }
-  @keyframes asFlash { 0%, 6% { opacity: 0; } 7% { opacity: 0.7; } 9%, 15% { opacity: 0; } 16% { opacity: 0.7; } 18%, 24% { opacity: 0; } 25% { opacity: 0.7; } 27%, 100% { opacity: 0; } }
   @keyframes asReading { 0%, 34% { opacity: 0; filter: none; } 37% { opacity: 1; filter: none; } 41%, 62% { opacity: 1; filter: brightness(0.55); } 65%, 100% { opacity: 0; filter: brightness(0.55); } }
   @keyframes asFound { 0%, 62% { opacity: 0; } 65%, 97% { opacity: 1; filter: brightness(0.55); } 100% { opacity: 0; filter: brightness(0.55); } }
   @keyframes asCardReading { 0%, 40% { opacity: 0; transform: scale(0.85); } 44%, 60% { opacity: 1; transform: none; } 63%, 100% { opacity: 0; transform: none; } }
@@ -1162,7 +1161,7 @@
       </div>
       <h1>สแกนสลิป <span class="line2"><span class="nw">จดรายจ่าย</span><wbr><span class="nw">ให้เลย</span></span></h1>
       <p class="lead">
-        บน iPhone แคปสลิปไว้ เปิดแอปแล้วขึ้นให้เอง ส่วน Android เลือกรูปสลิป แล้ว AI อ่านให้
+        บน iPhone สแกนจ่ายตามปกติ สลิปเซฟลงเครื่องอยู่แล้ว เปิด Budgy ก็ขึ้นให้เอง ส่วน Android เลือกรูปสลิป แล้ว AI อ่านให้
         <span class="lead-note">อ่านได้ทุกธนาคารหลักของไทย · ฟีเจอร์ Premium ลองได้ในช่วงทดลอง 14 วัน</span>
       </p>
       <div class="typing-demo" id="typingDemo">
@@ -1201,19 +1200,18 @@
         </a>
       </div>
     </div>
-    <div class="autoscan" id="autoScan" role="img" aria-label="แคปสลิปไว้ เปิด Budgy แล้วแอปอ่านสลิปและขึ้นรายการรอให้ลงบัญชี">
+    <div class="autoscan" id="autoScan" role="img" aria-label="สแกนจ่ายตามปกติ สลิปเซฟลงเครื่อง เปิด Budgy แล้วรายการขึ้นรอให้ลงบัญชี">
       <ol class="as-steps" aria-hidden="true">
-        <li class="s1">แคปสลิป</li>
+        <li class="s1">สแกนจ่าย</li>
         <li class="s2">เปิด Budgy</li>
         <li class="s3">ขึ้นเอง</li>
       </ol>
       <div class="phone auto-phone" aria-hidden="true">
         <div class="auto-screen">
           <div class="as-bank">
-          <div class="as-slip a"><div class="as-band"><img src="assets/banks/kbank.png" alt="">โอนเงินสำเร็จ</div><div class="as-body"><b>฿450.00</b><span>ร้านกาแฟ บ้านสวน</span></div></div>
-          <div class="as-slip b"><div class="as-band"><img src="assets/banks/scb.png" alt="">โอนเงินสำเร็จ</div><div class="as-body"><b>฿1,200.00</b><span>เซเว่น อีเลฟเว่น</span></div></div>
-          <div class="as-slip c"><div class="as-band"><img src="assets/banks/bbl.png" alt="">โอนเงินสำเร็จ</div><div class="as-body"><b>฿89.00</b><span>ร้านข้าวแกง</span></div></div>
-          <div class="as-flash"></div>
+          <div class="as-slip a"><div class="as-band"><img src="assets/banks/kbank.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿450.00</b><span>ร้านกาแฟ บ้านสวน</span></div></div>
+          <div class="as-slip b"><div class="as-band"><img src="assets/banks/scb.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿1,200.00</b><span>เซเว่น อีเลฟเว่น</span></div></div>
+          <div class="as-slip c"><div class="as-band"><img src="assets/banks/bbl.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿89.00</b><span>ร้านข้าวแกง</span></div></div>
           </div>
           <img class="as-shot as-reading" src="assets/screens/th-auto-reading.png?v=77bb90a3" alt="">
           <img class="as-shot as-found" src="assets/screens/th-auto-found.png?v=d034af17" alt="">
@@ -1246,8 +1244,8 @@
 <section class="section slips" id="slips">
   <div class="wrap">
     <div class="copy">
-      <h2 class="section-title">แคปสลิปไว้<br>Budgy เจอให้เอง</h2>
-      <p class="section-desc">โอนผ่าน PromptPay หรือแอปธนาคาร แล้วแคปสลิปไว้ — บน iPhone Budgy หาจากคลังรูปให้เองเมื่อเปิดแอป ส่วน Android เลือกรูปสลิปเอง จากนั้น AI ดึงร้าน เลขอ้างอิง ยอดเงิน แค่กดยืนยัน</p>
+      <h2 class="section-title">จ่ายตามปกติ<br>Budgy เจอให้เอง</h2>
+      <p class="section-desc">โอนผ่าน PromptPay หรือแอปธนาคาร สลิปเซฟลงเครื่องอยู่แล้ว ไม่ต้องทำอะไรเพิ่ม — บน iPhone Budgy หาจากคลังรูปให้เองเมื่อเปิดแอป ส่วน Android เลือกรูปสลิปเอง จากนั้น AI ดึงร้าน เลขอ้างอิง ยอดเงิน แค่กดยืนยัน</p>
       <ul class="slip-facts">
         <li><svg><use href="#i-check"/></svg> ถ้ายอดและวันที่ตรงกับรายการที่คุณพิมพ์ไว้แล้ว แอปจะถามก่อนว่าจะรวมหรือแยก</li>
         <li><svg><use href="#i-check"/></svg> ไม่ต้องให้รหัสหรือเชื่อมบัญชีธนาคาร ใช้แค่รูปที่คุณอนุญาตหรือเลือกเอง</li>

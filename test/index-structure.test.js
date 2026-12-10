@@ -119,3 +119,8 @@ test('automatic slip finding is claimed for iPhone only', () => {
   }
   assert.ok(!html.includes('ตรวจเจอและลงรายการให้อัตโนมัติ'), 'the FAQ claims auto-finding for every phone');
 });
+
+test('nobody is told to screenshot a slip', () => {
+  // Thai bank apps save the slip to the phone by themselves (owner, 2026-12-10).
+  assert.ok(!/แคป/.test(html), 'the page asks the visitor to capture a slip');
+});
