@@ -97,7 +97,16 @@ test('slip scan leads the hero', () => {
   // The owner's call on 2026-12-10: slip scanning is the main thing the site promotes.
   const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)[1];
   assert.match(h1, /สแกนสลิป/);
-  assert.match(html.match(/<img class="phone-img[^>]*>/)[0], /th-08-slip-scan/);
+  // Auto-scan is the hero visual (not an inbox list, which reads as an import), and the
+  // screenshot carousel lives further down the page.
+  const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<!-- BANKS -->'));
+  assert.ok(hero.includes('id="autoScan"'), 'the auto-scan animation left the hero');
+  assert.ok(!hero.includes('phone-img'), 'the screenshot carousel is back in the hero');
+  assert.ok(!/statement/i.test(hero), 'statement import is a different feature');
+  for (const [, src, v] of hero.matchAll(/src="(assets\/screens\/[^"?]+)\?v=(\w+)"/g)) {
+    const md5 = require('node:crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, '..', src))).digest('hex');
+    assert.equal(v, md5.slice(0, 8), `${src}: set ?v=${md5.slice(0, 8)}`);
+  }
   // The paid gate stays next to the claim.
   assert.match(html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1], /Premium/);
 });
