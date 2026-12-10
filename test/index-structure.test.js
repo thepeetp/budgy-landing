@@ -27,17 +27,15 @@ test('scripts reference site-logic.js and hooks exist', () => {
 });
 
 test('the split-bill calculator is gone', () => {
-  // Removed at the user's request on 2026-09-06: the หารบิล card keeps its copy
-  // and its three bullets, but the interactive calculator is not on the page.
+  // Removed at the user's request on 2026-09-06: no interactive calculator on the page.
   for (const hook of ['splitCalc', 'splitTotal', 'splitPeople', 'splitMinus', 'splitPlus',
                       'splitPerPerson', 'splitOwed', 'splitAvatars']) {
     assert.ok(!html.includes(`id="${hook}"`), `calculator hook came back: id="${hook}"`);
   }
   assert.ok(!html.includes('split-calc'), 'calculator markup or CSS came back');
   assert.ok(!/BudgyLogic\s*\.\s*splitBill|L\.splitBill/.test(html), 'calculator script came back');
-  // The card itself must stay.
-  assert.ok(html.includes('หารบิลกับเพื่อน'), 'the split-bill feature card must stay');
-  assert.ok(html.includes('class="split-points"'), 'the three split-bill bullets must stay');
+  // The feature itself stays, as an ordinary row.
+  assert.ok(html.includes('หารบิลกับเพื่อน'), 'split bill must stay listed');
 });
 
 test('phone caption and dots hooks exist', () => {
@@ -129,4 +127,12 @@ test('the slip article makes no claim we cannot back', () => {
   const post = fs.readFileSync(path.join(__dirname, '..', 'blog', 'slip-scanner-promptpay-thailand.html'), 'utf8');
   const m = post.match(/80%|ออฟไลน์|industry benchmark|75 ล้าน|วินาที|สแกนสลิปได้ทุกเดือน/);
   assert.equal(m, null, m && `"${m[0]}" is back`);
+});
+
+test('the key features open with slip scan, and split bill is not lifted up', () => {
+  // The owner's call on 2026-12-10.
+  const section = html.slice(html.indexOf('id="features"'), html.indexOf('<!-- PROMISES -->'));
+  const titles = [...section.matchAll(/<h3>([^<]*)/g)].map((m) => m[1].trim());
+  assert.equal(titles[0], 'สแกนจ่ายแล้ว ขึ้นเอง');
+  assert.equal(titles.at(-1), 'หารบิลกับเพื่อน');
 });
