@@ -387,6 +387,8 @@
     color: rgba(255,255,255,0.94);
     margin-bottom: 30px;
   }
+  .hero .nw { white-space: nowrap; }
+  .hero p.lead .lead-note { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.88); }
 
   /* Hero demo: a glass command bar, the same move as typing into the app's AI chat. */
   .typing-demo {
@@ -525,13 +527,21 @@
 
   @media (max-width: 920px) {
     .hero { padding: 56px 22px 56px; border-radius: 28px; }
-    .hero-inner { grid-template-columns: 1fr; gap: 52px; }
+    /* One column: the slip screen comes straight after the headline, ahead of the typing demo. */
+    .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .hero-copy { display: contents; }
+    .hero-badge { justify-self: start; }
+    .phone-wrap { order: 1; margin-bottom: 40px; }
+    .typing-demo { order: 2; }
+    .hero-buttons { order: 3; }
     .phone { width: 264px; transform: none; }
   }
   @media (max-width: 720px) {
     .hero-frame { padding: 6px 8px 0; }
-    .hero { padding: 44px 18px 48px; border-radius: 24px; }
-    .hero p.lead { font-size: 16.5px; }
+    .hero { padding: 28px 18px 48px; border-radius: 24px; }
+    .hero-badge { margin-bottom: 16px; }
+    .hero h1 { margin-bottom: 14px; }
+    .hero p.lead { font-size: 16.5px; margin-bottom: 24px; }
     .typing-demo { padding: 14px; border-radius: 18px; }
     .store-btn { flex: 1 1 150px; min-width: 0; }
   }
@@ -1075,18 +1085,19 @@
 <div class="hero-frame">
 <section class="hero">
   <div class="hero-inner">
-    <div>
+    <div class="hero-copy">
       <div class="hero-badge">
         <svg><use href="#i-wand"/></svg>
         ใช้ได้บน iPhone, Android และ LINE
       </div>
-      <h1>จดรายจ่าย <span class="line2">แค่พิมพ์<wbr>ประโยคเดียว</span></h1>
+      <h1>สแกนสลิป <span class="line2"><span class="nw">จดรายจ่าย</span><wbr><span class="nw">ให้เลย</span></span></h1>
       <p class="lead">
-        แค่พิมพ์ "กาแฟ 80 บาท" — Budgy จัดหมวดหมู่ให้อัตโนมัติ สแกนใบเสร็จ ตั้งงบประมาณ หารบิลกับเพื่อน และวางแผนการเงินให้คุณครบจบในแอปเดียว
+        แคปสลิป PromptPay หรือแอปธนาคารไว้ Budgy เจอในแกลเลอรี ดึงร้านและ<span class="nw">ยอดเงิน</span>ให้ แค่กดยืนยัน
+        <span class="lead-note">อ่านได้ทุกธนาคารหลักของไทย · ฟีเจอร์ Premium ลองได้ในช่วงทดลอง 14 วัน</span>
       </p>
       <div class="typing-demo" id="typingDemo">
         <div class="demo-title">
-          <span>ลองพิมพ์รายจ่ายของคุณดู</span>
+          <span>ไม่มีสลิป? พิมพ์เอาก็ได้</span>
           <span class="live">ตอบทันที</span>
         </div>
         <div class="input-row">

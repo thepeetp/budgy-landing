@@ -92,3 +92,12 @@ test('showcase screenshots match the phone screen ratio, so the frame crops noth
       `${src}: run scripts/add-device-chrome.py on it`);
   }
 });
+
+test('slip scan leads the hero', () => {
+  // The owner's call on 2026-12-10: slip scanning is the main thing the site promotes.
+  const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)[1];
+  assert.match(h1, /สแกนสลิป/);
+  assert.match(html.match(/<img class="phone-img[^>]*>/)[0], /th-08-slip-scan/);
+  // The paid gate stays next to the claim.
+  assert.match(html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1], /Premium/);
+});
