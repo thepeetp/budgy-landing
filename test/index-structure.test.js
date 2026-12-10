@@ -101,3 +101,12 @@ test('slip scan leads the hero', () => {
   // The paid gate stays next to the claim.
   assert.match(html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1], /Premium/);
 });
+
+test('automatic slip finding is claimed for iPhone only', () => {
+  // The released Android app reads no photo library; the user picks the slips (mobile/v1.26.41).
+  for (const m of [html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1],
+                   html.match(/<p class="section-desc">(โอนผ่าน[\s\S]*?)<\/p>/)[1]]) {
+    assert.match(m, /iPhone[\s\S]*Android[\s\S]*เลือกรูป/);
+  }
+  assert.ok(!html.includes('ตรวจเจอและลงรายการให้อัตโนมัติ'), 'the FAQ claims auto-finding for every phone');
+});
