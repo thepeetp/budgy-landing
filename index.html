@@ -320,7 +320,10 @@
      overflowing row spills right where it can still be scrolled to. */
   @media (max-width: 720px) {
     nav, nav.scrolled { padding: 12px 16px; gap: 10px; }
-    .logo-text { display: none; }
+    .logo { gap: 7px; }
+    .logo img { width: 30px; height: 30px; }
+    .logo-text { font-size: 19px; }
+    .nav-links .nav-more { display: none; }
     .nav-links {
       flex: 1 1 auto; min-width: 0; gap: 14px;
       justify-content: flex-start; overflow-x: auto;
@@ -396,7 +399,6 @@
     display: flex; flex-direction: column; gap: 12px;
     max-width: 520px;
     padding: 16px 18px 16px;
-    margin-bottom: 30px;
     border-radius: 22px;
     background: rgba(30, 22, 70, 0.22);
     border: 1px solid rgba(255,255,255,0.32);
@@ -468,6 +470,7 @@
   .demo-note { font-size: 12.5px; line-height: 1.5; color: rgba(255,255,255,0.9); }
 
   .hero-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero .hero-buttons { margin-bottom: 30px; }
   .store-btn {
     display: inline-flex; align-items: center; gap: 10px;
     background: white; color: var(--ink);
@@ -601,8 +604,8 @@
     .hero-copy { display: contents; }
     .hero-badge { justify-self: start; }
     .autoscan { order: 1; margin-bottom: 40px; }
-    .typing-demo { order: 2; }
-    .hero-buttons { order: 3; }
+    .typing-demo { order: 2; margin-bottom: 30px; }
+    .hero .hero-buttons { order: 3; margin-bottom: 0; }
     .phone { width: 264px; transform: none; }
   }
   @media (max-width: 720px) {
@@ -1109,8 +1112,8 @@
   <div class="nav-links">
     <a href="#features">ฟีเจอร์</a>
     <a href="#pricing">ราคา</a>
-    <a href="/guide/">คู่มือ</a>
-    <a href="/blog/">บทความ</a>
+    <a class="nav-more" href="/guide/">คู่มือ</a>
+    <a class="nav-more" href="/blog/">บทความ</a>
     <a href="#download" class="nav-cta">ดาวน์โหลด</a>
   </div>
 </nav>
@@ -1129,6 +1132,16 @@
         บน iPhone สแกนจ่ายตามปกติ สลิปเซฟลงเครื่องอยู่แล้ว เปิด Budgy ก็ขึ้นให้เอง ส่วน Android เลือกรูปสลิป แล้ว AI อ่านให้
         <span class="lead-note">อ่านได้ทุกธนาคารหลักของไทย · ฟีเจอร์ Premium ลองได้ในช่วงทดลอง 14 วัน</span>
       </p>
+      <div class="hero-buttons" id="download">
+        <a href="https://apps.apple.com/app/budgy/id6756961804" class="store-btn" aria-label="Download Budgy on the App Store">
+          <svg><use href="#i-apple"/></svg>
+          <div><small>Download on the</small><strong>App Store</strong></div>
+        </a>
+        <a href="https://play.google.com/store/apps/details?id=io.budgy.mobile" class="store-btn" aria-label="Get Budgy on Google Play">
+          <svg><use href="#i-play"/></svg>
+          <div><small>Get it on</small><strong>Google Play</strong></div>
+        </a>
+      </div>
       <div class="typing-demo" id="typingDemo">
         <div class="demo-title">
           <span>ไม่มีสลิป? พิมพ์เอาก็ได้</span>
@@ -1153,16 +1166,6 @@
           <button type="button" class="demo-chip" data-text="หมูกระทะกับเพื่อน 1,240">หมูกระทะกับเพื่อน 1,240</button>
         </div>
         <div class="demo-note">ตัวอย่างแบบย่อบนเว็บ — ในแอป AI เข้าใจชื่อร้าน เมนู และบริการในไทยได้กว้างกว่านี้ และเรียนรู้จากที่คุณแก้</div>
-      </div>
-      <div class="hero-buttons" id="download">
-        <a href="https://apps.apple.com/app/budgy/id6756961804" class="store-btn" aria-label="Download Budgy on the App Store">
-          <svg><use href="#i-apple"/></svg>
-          <div><small>Download on the</small><strong>App Store</strong></div>
-        </a>
-        <a href="https://play.google.com/store/apps/details?id=io.budgy.mobile" class="store-btn" aria-label="Get Budgy on Google Play">
-          <svg><use href="#i-play"/></svg>
-          <div><small>Get it on</small><strong>Google Play</strong></div>
-        </a>
       </div>
     </div>
     <div class="autoscan" id="autoScan" role="img" aria-label="สแกนจ่ายตามปกติ สลิปเซฟลงเครื่อง เปิด Budgy แล้วรายการขึ้นรอให้ลงบัญชี">
@@ -1276,7 +1279,7 @@
       <div class="phone-stage" id="phoneWrap">
         <div class="phone" id="phone">
           <div class="phone-screen" id="phoneRotator">
-            <img class="phone-img active" loading="lazy" src="assets/screens/th-08-slip-scan.png?v=fd6f5b0d" alt="กล่องรับสลิป">
+            <img class="phone-img active" loading="lazy" src="assets/screens/th-08-slip-scan.png?v=8165a5e3" alt="กล่องรับสลิป">
             <img class="phone-img" src="assets/screens/th-02-ai-chat.png?v=e2df8d60" alt="ผู้ช่วย AI" loading="lazy">
             <img class="phone-img" src="assets/screens/th-10-split-bill.png?v=e0d159b0" alt="หารบิลกับเพื่อน" loading="lazy">
             <img class="phone-img" src="assets/screens/th-04-budgets.png?v=5a28c2f9" alt="งบประมาณ" loading="lazy">
@@ -1558,6 +1561,7 @@
 <footer>
   <div class="links">
     <a href="https://budgy.life/guide/">คู่มือการใช้งาน</a>
+    <a href="https://budgy.life/blog/">บทความ</a>
     <a href="https://budgy.life/privacy.html">Privacy</a>
     <a href="https://budgy.life/terms.html">Terms</a>
     <a href="mailto:teerapun.toranathiti@gmail.com">Contact</a>

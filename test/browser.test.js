@@ -268,3 +268,41 @@ test('home page: the download buttons open the store on a phone, scroll on a com
   assert.equal(await desk.page.getAttribute('.nav-cta', 'href'), '#download');
   await desk.context.close();
 });
+
+const top = (page, sel) => page.locator(sel).first().evaluate((e) => e.getBoundingClientRect().top);
+
+test('computer: both store badges are in the first screen', async () => {
+  for (const [width, height] of [[1440, 900], [1366, 660], [1280, 720]]) {
+    const { page, context } = await open({ viewport: { width, height } });
+    const badges = await page.$$eval('.hero .store-btn', (as) => as.map((a) => {
+      const r = a.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom };
+    }));
+    assert.equal(badges.length, 2);
+    for (const b of badges) {
+      assert.ok(b.top > 0 && b.bottom <= height, `badge ends at ${b.bottom} on ${width}x${height}`);
+    }
+    await context.close();
+  }
+});
+
+test('phone: the slip animation stays first, then the demo, then the badges', async () => {
+  const { page, context } = await openPhone('', devices['iPhone 13']);
+  const scan = await top(page, '#autoScan');
+  assert.ok(scan < page.viewportSize().height, 'the animation must start in the first screen');
+  assert.ok(scan < await top(page, '#typingDemo'));
+  assert.ok(await top(page, '#typingDemo') < await top(page, '#download'));
+  await context.close();
+});
+
+test('phone: the header says Budgy and the blog stays reachable', async () => {
+  for (const width of [360, 390]) {
+    const { page, context } = await openPhone('', { ...devices['iPhone 13'], viewport: { width, height: 664 } });
+    assert.ok(await page.isVisible('nav .logo-text'), `no brand name at ${width}`);
+    const cta = await page.locator('.nav-cta').boundingBox();
+    assert.ok(cta.x >= 0 && cta.x + cta.width <= width, `download button leaves the screen at ${width}`);
+    assert.ok(await page.$eval('.nav-links', (e) => e.scrollWidth <= e.clientWidth), `header links overflow at ${width}`);
+    assert.ok(await page.isVisible('footer a[href$="/blog/"]'), 'blog link is gone');
+    await context.close();
+  }
+});
