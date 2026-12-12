@@ -18,7 +18,9 @@
       var G = window.BudgyGet;
       var url = external || G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
       // The visit is counted first (GA4 keeps the utm tags); the redirect waits at most 700 ms for it.
-      window.BudgyAnalytics.pageView(function () { if (url) window.location.replace(url); });
+      // If analytics.js is missing or blocked, the redirect still goes: a download link must not depend on it.
+      function go() { if (url) window.location.replace(url); }
+      if (window.BudgyAnalytics) window.BudgyAnalytics.pageView(go); else go();
     })();
   </script>
   <style>

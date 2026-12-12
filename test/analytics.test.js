@@ -54,3 +54,14 @@ test('every public page that counts a visit loads the file; invite and ref links
     assert.doesNotMatch(fs.readFileSync(path.join(root, f), 'utf8'), /analytics\.js|G-[A-Z0-9]{8,}/, f + ' carries a personal code in its URL');
   }
 });
+
+test('a page still works when analytics.js is missing: every call is guarded, /get redirects anyway', () => {
+  const root = path.join(__dirname, '..');
+  const get = fs.readFileSync(path.join(root, 'get/index.html'), 'utf8');
+  assert.match(get, /if \(window\.BudgyAnalytics\) window\.BudgyAnalytics\.pageView\(go\); else go\(\);/);
+  for (const f of ['index.html', 'guide/index.html', 'blog/index.html']) {
+    const html = fs.readFileSync(path.join(root, f), 'utf8');
+    assert.match(html, /if \(window\.BudgyAnalytics\) BudgyAnalytics\.pageView\(\);/, f);
+    assert.doesNotMatch(html, /<script>BudgyAnalytics\.pageView/, f + ' has an unguarded call');
+  }
+});
