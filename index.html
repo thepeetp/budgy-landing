@@ -46,48 +46,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <!--
-    ============================================================================
-    ANALYTICS — uncomment + replace placeholder IDs to enable.
-    ============================================================================
-
-    Step 1: Create a GA4 property at https://analytics.google.com
-            (Admin > Create property > Web > paste budgy.life URL).
-            Copy the Measurement ID (looks like G-XXXXXXXXXX) and paste below.
-
-    Step 2: Create a Clarity project at https://clarity.microsoft.com
-            (free, no credit card). Copy the Project ID (10-char alphanumeric)
-            and paste below.
-
-    Step 3: Uncomment both blocks (remove the surrounding <!-- and --\>).
-            Push. Both tools start collecting data immediately.
-
-    Notes:
-    - Both are GDPR/PDPA-friendly when configured (Clarity defaults are fine
-      for Thailand; GA4 needs IP anonymization which is now default).
-    - Clarity gives session recordings + heatmaps (priceless for CRO).
-    - GA4 gives traffic source / acquisition / conversion funnel.
-
-  <\!-- Google Analytics 4 --\>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX', { anonymize_ip: true });
-  </script>
-
-  <\!-- Microsoft Clarity (heatmaps + session recordings, free) --\>
-  <script type="text/javascript">
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "PLACEHOLDER_PROJECT_ID");
-  </script>
-
-    ============================================================================
-  -->
+  <!-- Analytics: GA4 via assets/analytics.js (cookieless). Microsoft Clarity is not installed; add it when
+       there is enough traffic to read a heatmap. -->
 
   <!-- Structured Data -->
   <script type="application/ld+json">
@@ -935,6 +895,8 @@
   footer a { color: var(--ink-soft); text-decoration: none; font-weight: 500; }
   footer a:hover { color: var(--hub-violet); }
 </style>
+  <script src="/assets/analytics.js"></script>
+  <script>BudgyAnalytics.pageView();</script>
 </head>
 <body>
 

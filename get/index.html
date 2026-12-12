@@ -9,15 +9,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@500;600;700&display=swap" rel="stylesheet">
   <script src="/assets/invite-link.js"></script>
   <script src="/assets/get-link.js"></script>
+  <script src="/assets/analytics.js"></script>
   <script>
     // Ads and posts link here: a phone goes straight to its store. The buttons below are what is
     // left when an in-app browser refuses to leave, and what a computer sees.
     (function () {
       var external = window.BudgyInvite.lineExternalUrl(window.location.href, navigator.userAgent);
-      if (external) { window.location.replace(external); return; }
       var G = window.BudgyGet;
-      var url = G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
-      if (url) window.location.replace(url);
+      var url = external || G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
+      // The visit is counted first (GA4 keeps the utm tags); the redirect waits at most 700 ms for it.
+      window.BudgyAnalytics.pageView(function () { if (url) window.location.replace(url); });
     })();
   </script>
   <style>
