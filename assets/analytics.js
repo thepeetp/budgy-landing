@@ -1,8 +1,9 @@
 /*
  * Google Analytics 4 for budgy.life (stream "budgy.life landing" in the Firebase project, so
- * web visits and app events sit in one GA4 property). Cookieless on purpose: client_storage
- * 'none' keeps GA from writing _ga cookies, which is what lets the privacy policy keep
- * saying the site sets no cookies. A visit is counted with its utm_* tags; visitors are not
+ * web visits and app events sit in one GA4 property). Cookieless on purpose: consent mode
+ * with analytics_storage denied makes GA send pings without writing _ga cookies, which is what
+ * lets the privacy policy say the site sets no cookies. (client_storage:'none' does NOT stop the
+ * cookies: checked on the live site 2026-12-12, it still set _ga and _ga_<id>.) A visit is counted with its utm_* tags; visitors are not
  * stitched across pages. Pages with an immediate redirect (/get) pass a callback to pageView
  * so the hit leaves before the browser does. Run: node --test test/analytics.test.js
  */
@@ -19,8 +20,9 @@
     root.dataLayer = root.dataLayer || [];
     // gtag.js reads `arguments` objects from dataLayer, so this must be a plain function.
     root.gtag = root.gtag || function () { root.dataLayer.push(arguments); };
+    root.gtag('consent', 'default', { analytics_storage: 'denied' });
     root.gtag('js', new Date());
-    root.gtag('config', MEASUREMENT_ID, { send_page_view: false, client_storage: 'none', anonymize_ip: true });
+    root.gtag('config', MEASUREMENT_ID, { send_page_view: false, anonymize_ip: true });
     var s = doc.createElement('script');
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + MEASUREMENT_ID;

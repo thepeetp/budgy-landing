@@ -20,7 +20,10 @@ test('config is cookieless, sends no automatic page view and loads gtag.js for t
   const config = root.dataLayer.map((a) => Array.from(a)).find((a) => a[0] === 'config');
   assert.equal(config[1], api.MEASUREMENT_ID);
   assert.match(api.MEASUREMENT_ID, /^G-[A-Z0-9]{8,}$/);
-  assert.equal(config[2].client_storage, 'none');
+  const consent = root.dataLayer.map((a) => Array.from(a)).find((a) => a[0] === 'consent');
+  assert.deepEqual(consent.slice(1), ['default', { analytics_storage: 'denied' }]);
+  assert.ok(root.dataLayer.indexOf(root.dataLayer.find((a) => a[0] === 'consent')) < root.dataLayer.indexOf(root.dataLayer.find((a) => a[0] === 'config')), 'consent default must come before config');
+  assert.equal(config[2].client_storage, undefined, 'client_storage does not stop cookies');
   assert.equal(config[2].send_page_view, false);
   assert.equal(appended[0].src, 'https://www.googletagmanager.com/gtag/js?id=' + api.MEASUREMENT_ID);
 });
