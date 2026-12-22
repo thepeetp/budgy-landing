@@ -190,3 +190,29 @@ test('the shared style and script carry their content hash, so no visitor keeps 
     for (const page of [html, features]) assert.ok(page.includes(`/${file}?v=${hash}"`), `${file}: link it as /${file}?v=${hash}`);
   }
 });
+
+test('the tax article: downloads go through the tagged /get link, dates agree, no lapsed SSF example', () => {
+  // Campaign tax-room-2026-12 (budgy docs/marketing/PLAN_2026-12-22.md) measures this article by its
+  // utm tags at /get; a store link straight from the article would not be counted.
+  const root = path.join(__dirname, '..');
+  const post = fs.readFileSync(path.join(root, 'blog', 'tax-deduction-thailand-2026.html'), 'utf8');
+  const get = 'https://budgy.life/get?utm_source=blog&amp;utm_medium=article&amp;utm_campaign=tax-room-2026-12';
+  const downloads = [...post.matchAll(/<a [^>]*class="(?:store-btn|nav-cta)"[^>]*>/g)].map((m) => m[0]);
+  assert.ok(downloads.length >= 2, 'the nav and the card each need a download link');
+  for (const a of downloads) assert.ok(a.includes(`href="${get}"`), `untagged download link: ${a}`);
+  assert.ok(!/apps\.apple\.com|play\.google\.com/.test(post), 'a store link bypasses /get');
+
+  // One modified date everywhere: JSON-LD, the meta tag, the sitemap.
+  const ld = post.match(/"dateModified": "(\d{4}-\d{2}-\d{2})/)[1];
+  assert.equal(post.match(/article:modified_time" content="(\d{4}-\d{2}-\d{2})/)[1], ld);
+  const sitemap = fs.readFileSync(path.join(root, 'sitemap.xml'), 'utf8');
+  const entry = sitemap.slice(sitemap.indexOf('tax-deduction-thailand-2026.html'));
+  assert.equal(entry.match(/<lastmod>([^<]+)</)[1], ld);
+
+  // SSF bought after 31 Dec 2567 is not deductible (RD notice No. 369); it may be named, never counted.
+  const examples = post.slice(post.indexOf('<h2>ตัวอย่างคำนวณ'), post.indexOf('class="cta-card"'));
+  assert.ok(!/SSF/.test(examples), 'an example counts SSF again');
+  assert.ok(!/เสียเงินไปฟรี|หลายหมื่นต่อปี|คนไทยส่วนใหญ่/.test(post), 'an unsourced claim is back');
+  const emoji = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B50}\u{2B55}]/u;
+  assert.equal(post.match(emoji), null, 'emoji in the article');
+});
