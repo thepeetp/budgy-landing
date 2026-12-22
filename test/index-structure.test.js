@@ -178,3 +178,10 @@ test('the features page is its own page with a download anchor', () => {
   assert.ok(features.includes('id="download"'), 'the nav download button leads nowhere');
   assert.ok(!/(src|href)="assets\//.test(features), 'a relative asset path breaks under /features/');
 });
+
+test('the shared style and script carry their content hash, so no visitor keeps an old copy', () => {
+  for (const file of ['assets/home.css', 'assets/page.js']) {
+    const hash = require('node:crypto').createHash('md5').update(read(file)).digest('hex').slice(0, 8);
+    for (const page of [html, features]) assert.ok(page.includes(`/${file}?v=${hash}"`), `${file}: link it as /${file}?v=${hash}`);
+  }
+});
