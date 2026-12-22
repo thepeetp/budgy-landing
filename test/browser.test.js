@@ -102,7 +102,8 @@ test('phone showcase: dots match screenshots and clicking one jumps', async () =
 
 test('faq: opening an item rotates the plus sign', async () => {
   const { page, context } = await open();
-  const item = page.locator('#faq details').first();
+  // The first item is the price and ships open (test below), so the toggle is checked on the next one.
+  const item = page.locator('#faq details').nth(1);
   await item.scrollIntoViewIfNeeded();
   const sign = item.locator('summary span');
   assert.equal(await sign.evaluate((el) => getComputedStyle(el).transform), 'none');
@@ -117,6 +118,17 @@ test('faq: opening an item rotates the plus sign', async () => {
   await item.locator('summary').click();
   await page.waitForTimeout(500);
   assert.equal(await sign.evaluate((el) => getComputedStyle(el).transform), 'none');
+  await context.close();
+});
+
+test('price: the menu link lands on an open answer that fits a 320px phone', async () => {
+  const { page, context } = await open();
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.evaluate(() => { location.hash = '#pricing'; });
+  const price = page.locator('#pricing');
+  assert.ok(await price.evaluate((el) => el.open), 'the price is folded away');
+  const table = await price.locator('table').boundingBox();
+  assert.ok(table.x >= 0 && table.x + table.width <= 320, `table spills: ${table.x}+${table.width}`);
   await context.close();
 });
 

@@ -149,27 +149,6 @@
     }
   })();
 
-  // ── Currency toggle (THB / USD) ──
-  const toggle = document.getElementById('currencyToggle');
-  function applyCurrency(currency) {
-    document.querySelectorAll('[data-thb][data-usd]').forEach((el) => {
-      el.textContent = currency === 'THB' ? el.dataset.thb : el.dataset.usd;
-    });
-    if (!toggle) return;
-    toggle.classList.toggle('usd', currency === 'USD');
-    toggle.querySelectorAll('button').forEach((btn) => {
-      btn.classList.toggle('active', btn.dataset.currency === currency);
-    });
-    try { localStorage.setItem('budgy-currency', currency); } catch (e) {}
-  }
-  // Default THB (Thai-first site); only switch to USD if user explicitly picked it
-  const stored = (() => { try { return localStorage.getItem('budgy-currency'); } catch (e) { return null; } })();
-  const defaultCurrency = stored || 'THB';
-  applyCurrency(defaultCurrency);
-  (toggle ? toggle.querySelectorAll('button') : []).forEach((btn) => {
-    btn.addEventListener('click', () => applyCurrency(btn.dataset.currency));
-  });
-
   // ── Hero phone rotator: auto-cycles through real app screenshots, and the
   // visitor can drag or swipe it either way. The screen follows the finger and
   // commits past a quarter of its width (or on a quick flick). Vertical drags

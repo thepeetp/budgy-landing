@@ -163,10 +163,15 @@ test('the key features open with slip scan, and split bill is not lifted up', ()
   assert.equal(titles.at(-1), 'หารบิลกับเพื่อน');
 });
 
-test('the home page is one story: question, three steps, result, price, questions, download', () => {
+test('the home page is one story: question, three steps, result, questions, download', () => {
   // Owner, 2026-12-22: the long page communicated confusingly.
   const marks = [...html.matchAll(/<!-- (HERO|BANKS|SLIPS|TRY TYPING|SCREENS|RESULT|FEATURES|PROMISES|LINE|PRICING|FAQ|CTA) -->/g)].map((m) => m[1]);
-  assert.deepEqual(marks, ['HERO', 'BANKS', 'SLIPS', 'RESULT', 'PRICING', 'FAQ', 'CTA']);
+  assert.deepEqual(marks, ['HERO', 'BANKS', 'SLIPS', 'RESULT', 'FAQ', 'CTA']);
+  // Owner, 2026-12-22: nothing can be bought here, so the price is an open FAQ answer, not a section.
+  // The menu and the other pages still link to #pricing.
+  assert.match(html, /<details open id="pricing">[\s\S]*?<table class="plans">[\s\S]*?฿349\/เดือน[\s\S]*?<\/details>/);
+  assert.ok(!/price-card|class="price-cta"/.test(html), 'the pricing cards are back');
+  assert.ok(!/"aggregateRating"/.test(html), 'a rating no store shows');
   assert.equal((html.match(/<ol class="how-steps">[\s\S]*?<\/ol>/)[0].match(/<li>/g) || []).length, 3);
   assert.ok(html.includes('href="/features/"'), 'no way to the features page');
   assert.ok(read('sitemap.xml').includes('<loc>https://budgy.life/features/</loc>'), 'features page not in sitemap');

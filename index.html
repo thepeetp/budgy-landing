@@ -62,11 +62,6 @@
       { "@type": "Offer", "price": "0", "priceCurrency": "USD", "name": "Free" },
       { "@type": "Offer", "price": "9.99", "priceCurrency": "USD", "name": "Premium" }
     ],
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.8",
-      "ratingCount": "100"
-    },
     "url": "https://budgy.life/",
     "downloadUrl": [
       "https://apps.apple.com/app/budgy/id6756961804",
@@ -102,10 +97,10 @@
     "mainEntity": [
       {
         "@type": "Question",
-        "name": "Budgy ใช้ฟรีได้ตลอดไปจริงไหม?",
+        "name": "ใช้ฟรีได้แค่ไหน แล้ว Premium ราคาเท่าไร?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ใช้ได้ตลอดไป มีโควต้ารายเดือนใจดีให้ครบทุกฟีเจอร์ — บันทึกรายจ่ายไม่จำกัด ตั้งงบ ตั้งเป้าออม วิเคราะห์การใช้จ่าย ใช้ AI ในระดับฟรี ส่วน Premium ปลดล็อกใช้แบบไม่จำกัด ทั้ง AI สแกนสลิป นำเข้า Statement และฟีเจอร์ขั้นสูง"
+          "text": "ใช้ฟรีได้ตลอด จดรายรับรายจ่ายได้ไม่จำกัด คุยกับ AI 30 ครั้ง/เดือน สแกนสลิปมีโควตารายเดือน สแกนใบเสร็จ 5 ครั้ง/เดือน ตั้งงบได้ 5 งบ เป้าหมาย 3 เป้าหมาย ส่วน Premium ใช้ได้ไม่จำกัด ราคา ฿349/เดือน หรือ ฿3,490/ปี บัญชีใหม่ได้ใช้ Premium 14 วันแรก ครบแล้วเปลี่ยนเป็นแบบฟรีเอง ไม่มีการเก็บเงิน"
         }
       },
       {
@@ -169,7 +164,7 @@
   </script>
 
 
-<link rel="stylesheet" href="/assets/home.css?v=aac31a67">
+<link rel="stylesheet" href="/assets/home.css?v=3dfa0585">
 
   <script src="/assets/analytics.js"></script>
   <script>if (window.BudgyAnalytics) BudgyAnalytics.pageView();</script>
@@ -479,73 +474,32 @@
   </div>
 </section>
 
-<!-- PRICING -->
-<section class="section pricing" id="pricing">
-  <div class="wrap">
-    <div class="pricing-head">
-      <h2 class="section-title">เริ่มฟรี อัปเกรดเมื่อพร้อม</h2>
-      <p class="section-desc">ใช้ฟรีได้ตลอดไป หรือปลดล็อกทุกอย่างด้วย Premium</p>
-      <p class="fine">ราคาอ้างอิงจาก App Store — บน Google Play อาจต่างกันเล็กน้อย ยอดที่เรียกเก็บจริงจะแสดงในแอปก่อนยืนยันการสมัครเสมอ</p>
-      <div class="currency-toggle" id="currencyToggle" role="tablist" aria-label="Currency">
-        <span class="slider"></span>
-        <button data-currency="THB" role="tab">THB ฿</button>
-        <button data-currency="USD" role="tab">USD $</button>
-      </div>
-    </div>
-
-    <div class="price-grid">
-      <article class="price-card tier-free">
-        <h3>Free</h3>
-        <div class="tier-desc">เริ่มต้นจัดการเงิน</div>
-        <div class="price-amt"><span class="amt" data-thb="฿0" data-usd="$0">฿0</span> <small>/เดือน</small></div>
-        <div class="price-yearly"
-             data-thb="ฟรี ใช้ได้ตลอดไป ไม่มีค่าใช้จ่ายซ่อน"
-             data-usd="ฟรี ใช้ได้ตลอดไป ไม่มีค่าใช้จ่ายซ่อน">ฟรี ใช้ได้ตลอดไป ไม่มีค่าใช้จ่ายซ่อน</div>
-        <a href="#download" class="price-cta">เริ่มต้นฟรี</a>
-        <ul>
-          <li><svg><use href="#i-check"/></svg> รายการไม่จำกัด</li>
-          <li><svg><use href="#i-check"/></svg> AI 30 ครั้ง/เดือน</li>
-          <li><svg><use href="#i-check"/></svg> งบประมาณ 5 รายการ</li>
-          <li><svg><use href="#i-check"/></svg> สแกนสลิปธนาคาร (มีโควตารายเดือน)</li>
-          <li><svg><use href="#i-check"/></svg> สแกนใบเสร็จ 5 ครั้ง</li>
-          <li><svg><use href="#i-check"/></svg> เป้าหมาย 3 รายการ</li>
-          <li><svg><use href="#i-check"/></svg> ใช้บน iOS, Android และ LINE</li>
-        </ul>
-      </article>
-
-      <article class="price-card premium">
-        <div class="price-badge">บัญชีใหม่ลองฟรี 14 วัน</div>
-        <h3>Premium</h3>
-        <div class="tier-desc">ไม่จำกัดทุกอย่าง</div>
-        <div class="price-amt"><span class="amt" data-thb="฿349" data-usd="$9.99">฿349</span> <small>/เดือน</small></div>
-        <div class="price-yearly"
-             data-thb="หรือ ฿3,490/ปี (ประหยัด 17%)"
-             data-usd="หรือ $99.99/ปี (ประหยัด 17%)">หรือ ฿3,490/ปี (ประหยัด 17%)</div>
-        <a href="#download" class="price-cta">เลือก Premium</a>
-        <ul>
-          <li><svg><use href="#i-check"/></svg> ไม่จำกัดทุกฟีเจอร์</li>
-          <li><svg><use href="#i-check"/></svg> สแกนสลิปและนำเข้า Statement ไม่จำกัด</li>
-          <li><svg><use href="#i-check"/></svg> วางแผนการเงินเต็มรูปแบบ</li>
-          <li><svg><use href="#i-check"/></svg> AI Icons สั่งสร้างเอง</li>
-          <li><svg><use href="#i-check"/></svg> Export CSV ไม่จำกัด</li>
-          <li><svg><use href="#i-check"/></svg> Priority Support</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
 <!-- FAQ -->
 <section class="section" id="faq">
   <div class="wrap">
   <h2 class="section-title">คำถามที่พบบ่อย</h2>
 
-  <details>
+  <details open id="pricing">
     <summary>
-      Budgy ใช้ฟรีได้ตลอดไปจริงไหม?
+      ใช้ฟรีได้แค่ไหน แล้ว Premium ราคาเท่าไร?
       <span>+</span>
     </summary>
-    <p>ใช้ได้ตลอดไป มีโควต้ารายเดือนใจดีให้ครบทุกฟีเจอร์ — บันทึกรายจ่ายไม่จำกัด ตั้งงบ ตั้งเป้าออม วิเคราะห์การใช้จ่าย ใช้ AI ในระดับฟรี ส่วน Premium ปลดล็อกใช้แบบไม่จำกัด ทั้ง AI สแกนสลิป นำเข้า Statement และฟีเจอร์ขั้นสูง</p>
+    <p>ใช้ฟรีได้ตลอดตามตารางนี้ บัญชีใหม่ได้ใช้ Premium 14 วันแรก ครบแล้วเปลี่ยนเป็นแบบฟรีเอง <span class="keep">ไม่มีการเก็บเงิน</span></p>
+    <div class="plans-wrap">
+    <table class="plans">
+      <thead><tr><th><span class="sr">ฟีเจอร์</span></th><th scope="col">ฟรี</th><th scope="col">Premium</th></tr></thead>
+      <tbody>
+      <tr><th scope="row">จดรายรับรายจ่าย</th><td>ไม่จำกัด</td><td>ไม่จำกัด</td></tr>
+      <tr><th scope="row">คุยกับ AI</th><td>30 ครั้ง/เดือน</td><td>ไม่จำกัด</td></tr>
+      <tr><th scope="row">สแกนสลิป</th><td>มีโควตารายเดือน</td><td>ไม่จำกัด</td></tr>
+      <tr><th scope="row">สแกนใบเสร็จ</th><td>5 ครั้ง/เดือน</td><td>ไม่จำกัด</td></tr>
+      <tr><th scope="row">งบประมาณ</th><td>5 งบ</td><td>ไม่จำกัด</td></tr>
+      <tr><th scope="row">เป้าหมาย</th><td>3 เป้าหมาย</td><td>ไม่จำกัด</td></tr>
+      <tr class="cost"><th scope="row">ราคา</th><td>฿0</td><td>฿349/เดือน <span>หรือ ฿3,490/ปี</span></td></tr>
+      </tbody>
+    </table>
+    <p class="plans-note">ราคาจาก App Store บน Google Play อาจต่างเล็กน้อย ยอดจริงแสดงในแอปก่อนยืนยัน</p>
+    </div>
   </details>
 
   <details>
@@ -643,10 +597,10 @@
     var G = window.BudgyGet;
     var url = G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
     if (!url) return;
-    document.querySelectorAll('.nav-cta, .price-cta').forEach(function (a) { a.href = url; });
+    document.querySelectorAll('.nav-cta').forEach(function (a) { a.href = url; });
   })();
 </script>
-<script src="/assets/page.js?v=020a1cd5"></script>
+<script src="/assets/page.js?v=ddda9731"></script>
 
 </body>
 </html>
