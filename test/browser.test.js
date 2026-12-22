@@ -35,17 +35,17 @@ test.after(async () => {
   server?.close();
 });
 
-async function open(opts = {}) {
+async function open({ path: pathname = '', ...opts } = {}) {
   const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
   const page = await context.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  await page.goto(baseURL, { waitUntil: 'load' });
+  await page.goto(baseURL + pathname, { waitUntil: 'load' });
   return { page, context, errors };
 }
 
 test('typing demo: typing an expense shows category and amount', async () => {
-  const { page, context, errors } = await open();
+  const { page, context, errors } = await open({ path: 'features/' });
   await page.fill('#typingInput', 'ข้าวมันไก่ 50');
   await page.waitForSelector('#typingResult.show');
   const text = await page.textContent('#resultText');
@@ -60,7 +60,7 @@ test('typing demo: typing an expense shows category and amount', async () => {
 });
 
 test('typing demo: quick-try chip fills input and shows result', async () => {
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   const chip = page.locator('.demo-chip').nth(1);
   const expected = await chip.getAttribute('data-text');
   await chip.click();
@@ -72,7 +72,7 @@ test('typing demo: quick-try chip fills input and shows result', async () => {
 });
 
 test('typing demo: auto-typing stops once the visitor types', async () => {
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   // Idle: the showcase types by itself.
   await page.waitForFunction(() => document.querySelector('#typingInput').value.length > 3);
   // Interact: from here on the field belongs to the visitor.
@@ -84,7 +84,7 @@ test('typing demo: auto-typing stops once the visitor types', async () => {
 });
 
 test('phone showcase: dots match screenshots and clicking one jumps', async () => {
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   const imgCount = await page.locator('.phone-img').count();
   const dots = page.locator('#phoneDots button');
   assert.equal(await dots.count(), imgCount);
@@ -137,7 +137,7 @@ test('scroll progress bar fills as the page scrolls', async () => {
 });
 
 test('reduced motion: demo shows a static result, no typing', async () => {
-  const { page, context } = await open({ reducedMotion: 'reduce' });
+  const { page, context } = await open({ path: 'features/', reducedMotion: 'reduce' });
   await page.waitForTimeout(1500);
   const v1 = await page.inputValue('#typingInput');
   assert.ok(v1.length > 3, 'static example expected immediately');
@@ -148,11 +148,14 @@ test('reduced motion: demo shows a static result, no typing', async () => {
 });
 
 test('mobile: no horizontal overflow at 390px', async () => {
-  const { page, context } = await open({ viewport: { width: 390, height: 844 } });
-  await page.waitForTimeout(500);
-  const sw = await page.evaluate(() => document.documentElement.scrollWidth);
-  assert.ok(sw <= 390, `scrollWidth ${sw} > 390`);
-  await context.close();
+  for (const path of ['', 'features/']) {
+    const { page, context, errors } = await open({ path, viewport: { width: 390, height: 844 } });
+    await page.waitForTimeout(500);
+    const sw = await page.evaluate(() => document.documentElement.scrollWidth);
+    assert.ok(sw <= 390, `/${path} scrollWidth ${sw} > 390`);
+    assert.deepEqual(errors, []);
+    await context.close();
+  }
 });
 
 // Drag the phone screen sideways with a real pointer, like a swipe.
@@ -169,7 +172,7 @@ const activeIndex = (page) => page.evaluate(() =>
   [...document.querySelectorAll('.phone-img')].findIndex((el) => el.classList.contains('active')));
 
 test('phone showcase: swiping left goes forward, swiping right goes back (and wraps)', async () => {
-  const { page, context, errors } = await open();
+  const { page, context, errors } = await open({ path: 'features/' });
   const count = await page.locator('.phone-img').count();
   await page.locator('#phoneRotator').scrollIntoViewIfNeeded();
   assert.equal(await activeIndex(page), 0);
@@ -191,7 +194,7 @@ test('phone showcase: swiping left goes forward, swiping right goes back (and wr
 });
 
 test('phone showcase: a slow short drag snaps back, and the page keeps vertical scroll', async () => {
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   await page.locator('#phoneRotator').scrollIntoViewIfNeeded();
   const box = await page.locator('#phoneRotator').boundingBox();
   const y = box.y + box.height / 2;
@@ -207,7 +210,7 @@ test('phone showcase: a slow short drag snaps back, and the page keeps vertical 
 });
 
 test('phone showcase: a quick flick changes the screen even when it is short', async () => {
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   await page.locator('#phoneRotator').scrollIntoViewIfNeeded();
   await swipe(page, 0.55, 0.3, 3);
   assert.equal(await activeIndex(page), 1);
@@ -217,7 +220,7 @@ test('phone showcase: a quick flick changes the screen even when it is short', a
 test('phone showcase: a bare mouseenter (what iOS fires on a tap) does not freeze the autoplay', async () => {
   // iOS Safari fires mouseenter on a tap and never mouseleave, so a hover-pause
   // keyed on mouseenter stays paused for good. Only a real mouse pointer may pause.
-  const { page, context } = await open();
+  const { page, context } = await open({ path: 'features/' });
   await page.locator('#phoneRotator').scrollIntoViewIfNeeded();
   await page.locator('#phoneRotator').dispatchEvent('mouseenter');
   const before = await activeIndex(page);

@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>ฟีเจอร์ทั้งหมดของ Budgy</title>
+  <meta name="description" content="ดูทุกอย่างที่ Budgy ทำได้ สแกนสลิป ถาม AI นำเข้า Statement ตั้งงบ เป้าออม หารบิล และจดผ่าน LINE">
+  <meta name="keywords" content="แอปจดรายจ่าย, บันทึกค่าใช้จ่าย, สแกนสลิป, promptpay, รายรับรายจ่าย, expense tracker thailand, budget app, สแกนใบเสร็จ, OCR, ออมเงิน, งบประมาณ, วางแผนการเงิน, จดบัญชี, แอปการเงิน, หารบิล, แอปหารเงิน, หารค่าอาหาร, split bill, Budgy">
+  <meta name="author" content="Budgy">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#7C3AED">
+  <link rel="canonical" href="https://budgy.life/features/">
+
+  <!-- iOS Smart App Banner (auto-shows install banner on Safari iOS) -->
+  <meta name="apple-itunes-app" content="app-id=6756961804">
+  <!-- Android-style hint via Chrome's prompt (handled by manifest below if PWA) -->
+  <meta name="google-play-app" content="app-id=io.budgy.mobile">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="ฟีเจอร์ทั้งหมดของ Budgy">
+  <meta property="og:description" content="เลือกสลิปที่จ่ายไปแล้ว Budgy จดและแยกหมวดให้ เห็นเลยว่าเดือนนี้หมดไปกับอะไร เริ่มใช้ฟรีบน iPhone และ Android">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://budgy.life/features/">
+  <meta property="og:image" content="https://budgy.life/assets/og-slip-tells.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="Budgy">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ฟีเจอร์ทั้งหมดของ Budgy">
+  <meta name="twitter:description" content="Scan PromptPay slips from any bank. Import statements. Split bills with friends. Track budgets, savings. Free on iOS and Android.">
+  <meta name="twitter:image" content="https://budgy.life/assets/og-slip-tells.png">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="/assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Noto+Sans+Thai+Looped:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Analytics: GA4 via assets/analytics.js (cookieless). Microsoft Clarity is not installed; add it when
+       there is enough traffic to read a heatmap. -->
+
+
+<link rel="stylesheet" href="/assets/home.css?v=1">
+
+  <script src="/assets/analytics.js"></script>
+  <script>if (window.BudgyAnalytics) BudgyAnalytics.pageView();</script>
+</head>
+<body>
+
+<!-- SVG Icon Definitions -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <defs>
+    <symbol id="i-cloud" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17.5 19a4.5 4.5 0 1 0-1.5-8.7A6 6 0 0 0 4 12.5a4 4 0 0 0 4 4.5h9.5z"/>
+      <path d="M12 14v4"/>
+      <path d="M9 16l3-2 3 2"/>
+    </symbol>
+    <symbol id="i-wand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M15 4V2M15 10V8M11 6h2M17 6h2"/>
+      <path d="M14 7l-9 9-2-2 9-9z"/>
+      <path d="M19 14l-1 1M14 19l-1 1"/>
+    </symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 2L4 6v6c0 5 3.5 9.5 8 10 4.5-.5 8-5 8-10V6l-8-4z"/>
+      <path d="M9 12l2 2 4-4"/>
+    </symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="5" y="5" width="14" height="14" rx="2"/>
+      <rect x="9" y="9" width="6" height="6" rx="1"/>
+      <path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/>
+    </symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 7V5a2 2 0 0 1 2-2h2"/>
+      <path d="M17 3h2a2 2 0 0 1 2 2v2"/>
+      <path d="M21 17v2a2 2 0 0 1-2 2h-2"/>
+      <path d="M7 21H5a2 2 0 0 1-2-2v-2"/>
+      <path d="M3 12h18"/>
+    </symbol>
+    <symbol id="i-receipt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 3v18l3-2 3 2 3-2 3 2 2-2V3z"/>
+      <path d="M9 8h6M9 12h6M9 16h4"/>
+    </symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+      <circle cx="9" cy="11" r="0.7" fill="currentColor"/>
+      <circle cx="13" cy="11" r="0.7" fill="currentColor"/>
+      <circle cx="17" cy="11" r="0.7" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 5v14m-7-7l7 7 7-7"/>
+    </symbol>
+    <symbol id="i-sync" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+      <path d="M21 3v5h-5"/>
+      <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+      <path d="M3 21v-5h5"/>
+    </symbol>
+    <symbol id="i-export" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v12m-5-7l5-5 5 5"/>
+      <path d="M5 21h14"/>
+    </symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 3v18h18"/>
+      <path d="M7 14l4-4 4 4 4-6"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <circle cx="12" cy="12" r="6"/>
+      <circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="i-trending" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 17l6-6 4 4 8-8"/>
+      <path d="M14 7h7v7"/>
+    </symbol>
+    <symbol id="i-bank" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/>
+    </symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+      <circle cx="9" cy="7" r="4"/>
+      <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+      <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+    </symbol>
+    <symbol id="i-split" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3v4"/>
+      <path d="M12 7c0 3-6 3-6 7v3"/>
+      <path d="M12 7c0 3 6 3 6 7v3"/>
+      <circle cx="6" cy="20" r="1.6"/>
+      <circle cx="18" cy="20" r="1.6"/>
+      <circle cx="12" cy="3" r="1.6"/>
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="18" rx="2"/>
+      <path d="M16 2v4M8 2v4M3 10h18"/>
+    </symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="2" y="7" width="20" height="14" rx="2"/>
+      <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+    </symbol>
+    <symbol id="i-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 1l4 4-4 4M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4M21 13v2a4 4 0 0 1-4 4H3"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="8"/>
+      <path d="M21 21l-4.35-4.35"/>
+    </symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="12" cy="12" r="10"/>
+      <path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/>
+    </symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M11 20A7 7 0 0 1 4 13c0-5 4-9 13-9 0 9-4 16-9 16z"/>
+      <path d="M2 21c4-3 7-7 9-13"/>
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20 6L9 17l-5-5"/>
+    </symbol>
+    <symbol id="i-line" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zM24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+    </symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12h14M12 5l7 7-7 7"/>
+    </symbol>
+    <symbol id="i-apple" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.61 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/>
+    </symbol>
+    <symbol id="i-coffee" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+      <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V8z"/>
+      <path d="M6 2v3M10 2v3M14 2v3"/>
+    </symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 17h14M3 17V11l3-6h12l3 6v6M3 17v3M21 17v3"/>
+      <circle cx="7.5" cy="17" r="2"/>
+      <circle cx="16.5" cy="17" r="2"/>
+    </symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/>
+      <path d="M3 6h18M16 10a4 4 0 0 1-8 0"/>
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>
+    </symbol>
+    <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/>
+    </symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>
+    </symbol>
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 11l9-8 9 8"/>
+      <path d="M5 10v10h5v-6h4v6h5V10"/>
+    </symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+    </symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M20.6 13.4L13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/>
+      <circle cx="7.5" cy="7.5" r="1.2" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 12.55a11 11 0 0 1 14 0"/>
+      <path d="M2 8.82a15 15 0 0 1 20 0"/>
+      <path d="M8.5 16.42a6 6 0 0 1 7 0"/>
+      <line x1="12" y1="20" x2="12.01" y2="20"/>
+    </symbol>
+  </defs>
+</svg>
+
+<nav id="nav">
+  <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
+  <a class="logo" href="/">
+    <img src="/assets/budgy-logo-nav.png" alt="Budgy">
+    <span class="logo-text">Budgy</span>
+  </a>
+  <div class="nav-links">
+    <a href="/features/">ฟีเจอร์</a>
+    <a href="/#pricing">ราคา</a>
+    <a class="nav-more" href="/guide/">คู่มือ</a>
+    <a class="nav-more" href="/blog/">บทความ</a>
+    <a href="#download" class="nav-cta">ดาวน์โหลด</a>
+  </div>
+</nav>
+
+<!-- FEATURES -->
+<section class="section features-section" id="features">
+  <div class="wrap">
+    <div class="features-head">
+      <h1 class="section-title">ครบทุกเรื่องเงิน<br>ในแอปเดียว</h1>
+      <p class="section-desc">Budgy ออกแบบมาให้บันทึกรายจ่ายได้ง่ายที่สุด ด้วย AI ที่ฉลาดพอจะจัดการแทนคุณ</p>
+    </div>
+
+    <div class="feat-list">
+      <article class="feat-item f2">
+        <div class="feat-icon" style="--c1:#0369A1;--c2:#7C3AED"><svg><use href="#i-wand"/></svg></div>
+        <div><h3>สแกนจ่ายแล้ว ขึ้นเอง</h3><p>สลิปเซฟลงเครื่องอยู่แล้ว บน iPhone เปิด Budgy ก็เจอให้เอง (Premium) หรือเลือกรูปสลิปเองได้ ทั้ง iPhone และ Android</p></div>
+      </article>
+      <article class="feat-item f1">
+        <div class="feat-icon"><svg><use href="#i-cpu"/></svg></div>
+        <div><h3>AI จัดหมวดหมู่ให้เอง</h3><p>พิมพ์ "ข้าวมันไก่ 50" — AI รู้เลยว่าเป็นค่าอาหาร ไม่ต้องเลือกหมวดเอง เข้าใจชื่อร้าน เมนู และบริการในไทย</p></div>
+      </article>
+      <article class="feat-item f4">
+        <div class="feat-icon"><svg><use href="#i-chat"/></svg></div>
+        <div><h3>AI ผู้ช่วยตอบทุกคำถาม</h3><p>"เดือนนี้ใช้กับร้านอาหารไปกี่บาท?" ถามภาษาไทย Budgy ตอบทันที พร้อมวิเคราะห์</p></div>
+      </article>
+      <article class="feat-item f6">
+        <div class="feat-icon"><svg><use href="#i-bank"/></svg></div>
+        <div><h3>นำเข้า Statement PDF</h3><p>ดาวน์โหลด PDF จากแอปธนาคาร แล้วส่งเข้า Budgy — AI ดึงทุกธุรกรรมให้ในไม่กี่วินาที ไม่ต้องบันทึกย้อนหลังด้วยมือเป็นชั่วโมง</p></div>
+      </article>
+      <article class="feat-item f3">
+        <div class="feat-icon"><svg><use href="#i-receipt"/></svg></div>
+        <div><h3>สแกนใบเสร็จ</h3><p>ถ่ายรูปใบเสร็จเดียว — AI ดึงร้าน รายการ และราคาให้ครบ</p></div>
+      </article>
+      <article class="feat-item f5">
+        <div class="feat-icon"><svg><use href="#i-briefcase"/></svg></div>
+        <div><h3>Net Worth ทั้งชีวิตในที่เดียว</h3><p>บัญชีธนาคาร กองทุน หุ้น ทองคำ บ้าน พร้อมหนี้สินและบัตรเครดิต — เห็นยอดสุทธิจริงว่าคุณรวยขึ้นไหม ไม่ใช่แค่รายจ่ายรายเดือน</p></div>
+      </article>
+      <article class="feat-item f2">
+        <div class="feat-icon" style="--c1:#0F766E;--c2:#0369A1"><svg><use href="#i-chart"/></svg></div>
+        <div><h3>ตั้งงบ ตั้งเป้าออม</h3><p>ตั้งงบรายเดือนแยกตามหมวด เห็นทันทีว่าเหลือเท่าไร และตั้งเป้าออมเงินพร้อมดูความคืบหน้าในหน้าเดียว</p></div>
+      </article>
+      <article class="feat-item f7">
+        <div class="feat-icon"><svg><use href="#i-split"/></svg></div>
+        <div><h3>หารบิลกับเพื่อน</h3><p>ออกเงินไปก่อน แล้วหารบิลที่รายการนั้น ส่งยอดพร้อม QR พร้อมเพย์ให้เพื่อน เพื่อนไม่ต้องโหลดแอป</p></div>
+      </article>
+    </div>
+
+    <div class="more-features">
+      <div class="more-label">และอีกมากมาย</div>
+      <div class="pills">
+        <span class="pill"><svg><use href="#i-trending"/></svg> วางแผนการเงินระยะยาว</span>
+        <span class="pill"><svg><use href="#i-users"/></svg> ค่าใช้จ่ายกลุ่ม</span>
+        <span class="pill"><svg><use href="#i-calendar"/></svg> มุมมองปฏิทิน</span>
+        <span class="pill"><svg><use href="#i-trending"/></svg> วิเคราะห์การใช้จ่าย</span>
+        <span class="pill"><svg><use href="#i-repeat"/></svg> รายการเกิดประจำ</span>
+        <span class="pill"><svg><use href="#i-search"/></svg> ค้นหา</span>
+        <span class="pill"><svg><use href="#i-globe"/></svg> 14 สกุลเงิน</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="section showcase" id="screens">
+  <div class="wrap">
+    <div class="showcase-band">
+      <h2 class="section-title">หน้าจอจริงในแอป</h2>
+    <div class="phone-wrap">
+      <div class="phone-stage" id="phoneWrap">
+        <div class="phone" id="phone">
+          <div class="phone-screen" id="phoneRotator">
+            <img class="phone-img active" loading="lazy" src="/assets/screens/th-08-slip-scan.png?v=aecd8b69" alt="กล่องรับสลิป">
+            <img class="phone-img" src="/assets/screens/th-02-ai-chat.png?v=e2df8d60" alt="ผู้ช่วย AI" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-10-split-bill.png?v=e0d159b0" alt="หารบิลกับเพื่อน" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-04-budgets.png?v=5a28c2f9" alt="งบประมาณ" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-01-home.png?v=2037a5fa" alt="หน้าแรก Budgy" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-11-goals.png?v=003f7971" alt="เป้าหมายการออม" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-12-net-worth.png?v=9a940b52" alt="ภาพรวมการเงินและมูลค่าสุทธิ" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-09-statement.png?v=beaafa3b" alt="นำเข้า Statement PDF" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-03-analytics.png?v=9463d4fc" alt="วิเคราะห์การใช้จ่าย" loading="lazy">
+            <img class="phone-img" src="/assets/screens/th-05-calendar.png?v=1a2b2333" alt="ปฏิทิน" loading="lazy">
+          </div>
+        </div>
+      </div>
+      <div class="phone-nav">
+        <div class="phone-caption" id="phoneCaption">กล่องรับสลิป</div>
+        <div class="phone-dots" id="phoneDots" role="tablist" aria-label="เลือกหน้าจอตัวอย่าง"></div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRY TYPING -->
+<section class="section" id="try">
+  <div class="wrap">
+    <div class="try-band">
+      <h2 class="section-title">ไม่มีสลิป<br>พิมพ์เอาก็ได้</h2>
+      <div class="typing-demo" id="typingDemo">
+      <div class="demo-title">
+        <span>ลองพิมพ์รายจ่ายดู</span>
+        <span class="live">ตอบทันที</span>
+      </div>
+      <div class="input-row">
+        <div class="input-icon"><svg><use href="#i-wand"/></svg></div>
+        <input id="typingInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               enterkeyhint="done" maxlength="60" placeholder="เช่น ข้าวมันไก่ 50"
+               aria-label="พิมพ์รายจ่ายเพื่อลองให้ AI จัดหมวดหมู่">
+      </div>
+      <svg class="arrow"><use href="#i-arrow-down"/></svg>
+      <div class="result" id="typingResult" aria-live="polite">
+        <div class="result-tag" id="resultTag"><svg><use href="#i-coffee"/></svg></div>
+        <span id="resultText">อาหาร & เครื่องดื่ม · ฿85</span>
+      </div>
+      <div class="demo-chips" id="demoChips" aria-label="ตัวอย่างให้ลอง">
+        <button type="button" class="demo-chip" data-text="ชาไข่มุก 65">ชาไข่มุก 65</button>
+        <button type="button" class="demo-chip" data-text="BTS 42">BTS 42</button>
+        <button type="button" class="demo-chip" data-text="Netflix 419">Netflix 419</button>
+        <button type="button" class="demo-chip" data-text="ค่าไฟ 1,200">ค่าไฟ 1,200</button>
+        <button type="button" class="demo-chip" data-text="หมูกระทะกับเพื่อน 1,240">หมูกระทะกับเพื่อน 1,240</button>
+      </div>
+      <div class="demo-note">ตัวอย่างแบบย่อบนเว็บ — ในแอป AI เข้าใจชื่อร้าน เมนู และบริการในไทยได้กว้างกว่านี้ และเรียนรู้จากที่คุณแก้</div>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- LINE -->
+<section class="section line-section">
+  <div class="wrap">
+    <div class="panel">
+      <div>
+        <div class="line-badge-top"><svg><use href="#i-line"/></svg> LINE Official Account</div>
+        <h2>จดผ่าน LINE ได้เลย<br>ไม่ต้องเปิดแอป</h2>
+        <p>แค่พิมพ์ "ข้าวกลางวัน 150 บาท" ใน LINE — Budgy บันทึก จัดหมวด สรุปยอดให้ทันที ไม่ต้องเปิดแอป</p>
+        <div class="line-actions">
+          <a href="https://lin.ee/P3z4Rbr" class="line-btn"><svg><use href="#i-line"/></svg><span>เพิ่มเพื่อน Budgy บน LINE</span></a>
+          <div class="line-qr">
+            <img src="/assets/line-qr.png" alt="LINE QR code สำหรับเพิ่มเพื่อน Budgy" width="92" height="92">
+            <span>หรือสแกน QR</span>
+          </div>
+        </div>
+      </div>
+      <div class="chat" aria-hidden="true">
+        <div class="chat-head"><img src="/assets/budgy-logo-nav.png" alt=""><b>Budgy</b></div>
+        <div class="bubble me">ข้าวกลางวัน 150</div>
+        <div class="bubble bot">บันทึกแล้ว: อาหารและเครื่องดื่ม <b>฿150</b></div>
+        <div class="bubble me">grab กลับบ้าน 180</div>
+        <div class="bubble bot">บันทึกแล้ว: เดินทาง <b>฿180</b></div>
+        <div class="bubble me">วันนี้ใช้ไปเท่าไหร่</div>
+        <div class="bubble bot">วันนี้ใช้ไป <b>฿330</b> จาก 2 รายการ</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMISES -->
+<section class="promises trust">
+  <div class="wrap">
+    <h2 class="section-title">AI ช่วยคิด คุณเป็นคนตัดสินใจ</h2>
+    <p class="section-desc">สามเรื่องที่ Budgy ยึดไว้ ไม่ว่าคุณจะใช้ฟรีหรือ Premium</p>
+    <div class="trust-grid">
+      <div class="pillar cloud">
+        <div class="pillar-icon"><svg><use href="#i-cloud"/></svg></div>
+        <h4>เปลี่ยนเครื่อง ไม่ต้องเริ่มใหม่</h4>
+        <p>Login เดิม ข้อมูลครบ — รายการ งบ เป้าหมาย ตามคุณไปทุกเครื่อง ทั้ง iPhone, Android และ LINE</p>
+        <div class="micro"><svg><use href="#i-sync"/></svg> Sync อัตโนมัติ ทุกครั้ง</div>
+      </div>
+      <div class="pillar ai">
+        <div class="pillar-icon"><svg><use href="#i-wand"/></svg></div>
+        <h4>AI แนะนำ คุณตัดสินใจ</h4>
+        <p>AI จัดหมวด วิเคราะห์ ทำงานเบื้องหลังให้ — แต่ทุกการบันทึก ทุกหมวด ทุกงบ คุณปรับเอง แก้ ลบได้ตลอด</p>
+        <div class="micro"><svg><use href="#i-cpu"/></svg> ฉลาดให้ ไม่ก้าวก่าย</div>
+      </div>
+      <div class="pillar priv">
+        <div class="pillar-icon"><svg><use href="#i-shield"/></svg></div>
+        <h4>ข้อมูลของคุณ เป็นของคุณ</h4>
+        <p>ดูได้ทั้งหมด ส่งออก CSV เก็บไว้เอง ลบบัญชีเองได้ทุกเมื่อ — ทุกอย่างอยู่ในมือคุณ</p>
+        <div class="micro"><svg><use href="#i-export"/></svg> ดูได้ ส่งออกได้ ลบเองได้</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-final" id="download">
+  <h2>เริ่มจัดการเงินวันนี้</h2>
+  <p>ดาวน์โหลด Budgy ฟรี แล้วลองบันทึกรายจ่ายแรกของคุณ</p>
+  <div class="hero-buttons">
+    <a href="https://apps.apple.com/app/budgy/id6756961804" class="store-btn" aria-label="Download Budgy on the App Store">
+      <svg><use href="#i-apple"/></svg>
+      <div><small>Download on the</small><strong>App Store</strong></div>
+    </a>
+    <a href="https://play.google.com/store/apps/details?id=io.budgy.mobile" class="store-btn" aria-label="Get Budgy on Google Play">
+      <svg><use href="#i-play"/></svg>
+      <div><small>Get it on</small><strong>Google Play</strong></div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <div class="links">
+    <a href="https://budgy.life/guide/">คู่มือการใช้งาน</a>
+    <a href="https://budgy.life/blog/">บทความ</a>
+    <a href="https://budgy.life/privacy.html">Privacy</a>
+    <a href="https://budgy.life/terms.html">Terms</a>
+    <a href="mailto:teerapun.toranathiti@gmail.com">Contact</a>
+    <a href="https://www.facebook.com/BudgyApp" aria-label="Budgy on Facebook">Facebook</a>
+    <a href="https://line.me/R/ti/p/@508uvtlg" aria-label="Budgy on LINE">LINE</a>
+  </div>
+  <p>© 2026 Budgy. All rights reserved.</p>
+</footer>
+
+<script src="/assets/site-logic.js?v=20260906b"></script>
+<script src="/assets/get-link.js"></script>
+<script>
+  // On a phone the download buttons open the store itself instead of scrolling to the badges.
+  (function () {
+    var G = window.BudgyGet;
+    var url = G.storeUrl(G.platform(navigator.userAgent, navigator.maxTouchPoints), window.location.search);
+    if (!url) return;
+    document.querySelectorAll('.nav-cta, .price-cta').forEach(function (a) { a.href = url; });
+  })();
+</script>
+<script src="/assets/page.js?v=1"></script>
+
+</body>
+</html>
