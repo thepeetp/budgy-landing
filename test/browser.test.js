@@ -44,7 +44,7 @@ async function open(opts = {}) {
   return { page, context, errors };
 }
 
-test('hero demo: typing an expense shows category and amount', async () => {
+test('typing demo: typing an expense shows category and amount', async () => {
   const { page, context, errors } = await open();
   await page.fill('#typingInput', 'ข้าวมันไก่ 50');
   await page.waitForSelector('#typingResult.show');
@@ -59,7 +59,7 @@ test('hero demo: typing an expense shows category and amount', async () => {
   await context.close();
 });
 
-test('hero demo: quick-try chip fills input and shows result', async () => {
+test('typing demo: quick-try chip fills input and shows result', async () => {
   const { page, context } = await open();
   const chip = page.locator('.demo-chip').nth(1);
   const expected = await chip.getAttribute('data-text');
@@ -71,7 +71,7 @@ test('hero demo: quick-try chip fills input and shows result', async () => {
   await context.close();
 });
 
-test('hero demo: auto-typing stops once the visitor types', async () => {
+test('typing demo: auto-typing stops once the visitor types', async () => {
   const { page, context } = await open();
   // Idle: the showcase types by itself.
   await page.waitForFunction(() => document.querySelector('#typingInput').value.length > 3);
@@ -286,13 +286,30 @@ test('computer: both store badges are in the first screen', async () => {
   }
 });
 
-test('phone: the slip animation stays first, then the demo, then the badges', async () => {
+test('phone: headline, then both store badges, then the app, all starting in the first screen', async () => {
+  // 390x664 is an iPhone 13 with Safari's bars showing.
   const { page, context } = await openPhone('', devices['iPhone 13']);
-  const scan = await top(page, '#autoScan');
-  assert.ok(scan < page.viewportSize().height, 'the animation must start in the first screen');
-  assert.ok(scan < await top(page, '#typingDemo'));
-  assert.ok(await top(page, '#typingDemo') < await top(page, '#download'));
+  const { height } = page.viewportSize();
+  const badges = await page.$$eval('.hero .store-btn', (as) => as.map((a) => a.getBoundingClientRect().bottom));
+  assert.equal(badges.length, 2);
+  for (const b of badges) assert.ok(b <= height, `badge ends at ${b} of ${height}`);
+  assert.ok(await top(page, 'h1') < await top(page, '#download'));
+  assert.ok(await top(page, '#download') < await top(page, '#heroPhone'));
+  assert.ok(await top(page, '#heroPhone') < height, 'the app must start in the first screen');
   await context.close();
+});
+
+test('phone: the headline is never cut at the edge of the hero', async () => {
+  // .hero hides overflow, so a clipped word does not show as page overflow.
+  for (const width of [320, 360, 390, 430]) {
+    const { page, context } = await openPhone('', { ...devices['iPhone 13'], viewport: { width, height: 664 } });
+    await page.evaluate(() => document.fonts.ready);
+    const [text, box] = await page.evaluate(() => [
+      Math.max(...[...document.querySelectorAll('.hero h1 .nw')].map((e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().right; })),
+      document.querySelector('.hero-inner').getBoundingClientRect().right]);
+    assert.ok(text <= box + 1, `headline ends at ${text}, the column at ${box}, on ${width}`);
+    await context.close();
+  }
 });
 
 test('phone: the header says Budgy and the blog stays reachable', async () => {

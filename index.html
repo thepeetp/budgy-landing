@@ -20,11 +20,11 @@
   <meta name="google-play-app" content="app-id=io.budgy.mobile">
 
   <!-- Open Graph -->
-  <meta property="og:title" content="เงินไปไหนหมด ถาม AI ได้เลย | Budgy">
-  <meta property="og:description" content="พิมพ์ &quot;ค่ากาแฟ 60&quot; ก็บันทึกให้ แล้วถามได้ว่าเดือนนี้ใช้เงินกับอะไร ตั้งงบ หารบิล ใช้ฟรีบน iPhone และ Android">
+  <meta property="og:title" content="เงินหายไปไหนหมด ให้สลิปบอก | Budgy">
+  <meta property="og:description" content="เลือกสลิปที่จ่ายไปแล้ว Budgy จดและแยกหมวดให้ เห็นเลยว่าเดือนนี้หมดไปกับอะไร เริ่มใช้ฟรีบน iPhone และ Android">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://budgy.life/">
-  <meta property="og:image" content="https://budgy.life/assets/og-ai-chat.png">
+  <meta property="og:image" content="https://budgy.life/assets/og-slip-tells.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="th_TH">
@@ -34,7 +34,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Budgy: Expense Tracker for Thailand">
   <meta name="twitter:description" content="Scan PromptPay slips from any bank. Import statements. Split bills with friends. Track budgets, savings. Free on iOS and Android.">
-  <meta name="twitter:image" content="https://budgy.life/assets/og-ai-chat.png">
+  <meta name="twitter:image" content="https://budgy.life/assets/og-slip-tells.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
@@ -328,6 +328,8 @@
     display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 48px;
     align-items: center;
   }
+  /* From the top, not centred on the taller phone: that pushed the store badges off a laptop's first screen. */
+  .hero-copy { align-self: start; padding-top: clamp(0px, 9vh, 96px); }
   .hero-badge {
     display: inline-flex; gap: 8px; align-items: center;
     background: rgba(255,255,255,0.16);
@@ -353,7 +355,7 @@
   .hero .nw { white-space: nowrap; }
   .hero p.lead .lead-note { display: block; margin-top: 8px; font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.88); }
 
-  /* Hero demo: a glass command bar, the same move as typing into the app's AI chat. */
+  /* Typing demo: a glass command bar, the same move as typing into the app's AI chat. */
   .typing-demo {
     position: relative;
     display: flex; flex-direction: column; gap: 12px;
@@ -488,70 +490,16 @@
   .phone-dots button:hover { background: rgba(255,255,255,0.8); }
   .phone-dots button[aria-current="true"] { width: 26px; background: white; }
 
-  /* Auto-scan, told in three beats: capture, open, it is there. The action stays in the top
-     half of the phone, which is all a phone visitor sees before scrolling. */
-  .autoscan { display: flex; flex-direction: column; align-items: center; gap: 18px; }
-  .as-steps { display: flex; gap: 6px; list-style: none; counter-reset: as; }
-  .as-steps li {
-    counter-increment: as; white-space: nowrap;
-    padding: 6px 12px; border-radius: 100px; font-size: 13px; font-weight: 600;
-    color: white; background: rgba(255,255,255,0.14);
-    animation: 10s linear infinite;
+  /* First screen: the answer to the headline, the app's own Home with the month split by category. */
+  .hero-phone { display: flex; justify-content: center; }
+  .hero-phone img { display: block; width: 100%; height: auto; border-radius: 35px; }
+
+  /* The typing demo, on the same gradient as the hero. */
+  .try-band {
+    display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 32px 56px; align-items: center;
+    background: var(--hub); color: white; border-radius: 28px; padding: 56px;
   }
-  .as-steps li::before { content: counter(as) ' '; opacity: 0.7; margin-right: 3px; }
-  .as-steps .s1 { animation-name: asStep1; }
-  .as-steps .s2 { animation-name: asStep2; }
-  .as-steps .s3 { animation-name: asStep3; }
-  .auto-screen {
-    position: relative; overflow: hidden; border-radius: 35px;
-    aspect-ratio: 600 / 1416; background: #F4F3F8;
-  }
-  .as-bank, .as-shot { position: absolute; inset: 0; }
-  .as-band em { margin-left: auto; font-style: normal; font-weight: 500; color: #047857; }
-  .as-shot { width: 100%; height: 100%; object-fit: cover; opacity: 0; animation: 10s linear infinite; }
-  .as-reading { animation-name: asReading; }
-  .as-found { animation-name: asFound; }
-  .as-bank {
-    display: flex; flex-direction: column; gap: 10px; padding: 52px 22px 0;
-    background: #14102E; animation: asBank 10s linear infinite;
-  }
-  .as-slip { border-radius: 14px; overflow: hidden; background: white; color: var(--ink); animation: 10s var(--ease) infinite both; }
-  .as-slip.a { animation-name: asSlipA; }
-  .as-slip.b { animation-name: asSlipB; }
-  .as-slip.c { animation-name: asSlipC; }
-  .as-band { display: flex; align-items: center; gap: 8px; padding: 8px 12px; font-size: 12px; font-weight: 600; background: #EEEBF7; }
-  .as-band img { width: 20px; height: 20px; border-radius: 6px; }
-  .as-body { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 10px 12px; }
-  .as-body b { font-family: var(--display); font-size: 18px; }
-  .as-body span { font-size: 12px; color: var(--ink-mute); }
-  /* The card the app really shows, lifted out of the screen so it can be read. */
-  .as-card {
-    position: absolute; left: -14px; width: calc(100% + 28px); top: 20%;
-    border-radius: 18px; background: #F8F9FC; opacity: 0;
-    box-shadow: 0 24px 50px rgba(30, 22, 70, 0.45);
-    animation: 10s var(--ease) infinite;
-  }
-  .as-card-reading { animation-name: asCardReading; }
-  .as-card-found { animation-name: asCardFound; }
-  @keyframes asStep1 { 0%, 34% { background: white; color: var(--ink); } 36%, 100% { background: rgba(255,255,255,0.14); color: white; } }
-  @keyframes asStep2 { 0%, 34% { background: rgba(255,255,255,0.14); color: white; } 36%, 61% { background: white; color: var(--ink); } 63%, 100% { background: rgba(255,255,255,0.14); color: white; } }
-  @keyframes asStep3 { 0%, 61% { background: rgba(255,255,255,0.14); color: white; } 63%, 98% { background: white; color: var(--ink); } 100% { background: rgba(255,255,255,0.14); color: white; } }
-  @keyframes asBank { 0%, 34% { opacity: 1; } 37%, 97% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes asSlipA { 0%, 2% { opacity: 0; transform: translateY(18px); } 6%, 100% { opacity: 1; transform: none; } }
-  @keyframes asSlipB { 0%, 11% { opacity: 0; transform: translateY(18px); } 15%, 100% { opacity: 1; transform: none; } }
-  @keyframes asSlipC { 0%, 20% { opacity: 0; transform: translateY(18px); } 24%, 100% { opacity: 1; transform: none; } }
-  @keyframes asReading { 0%, 34% { opacity: 0; filter: none; } 37% { opacity: 1; filter: none; } 41%, 62% { opacity: 1; filter: brightness(0.55); } 65%, 100% { opacity: 0; filter: brightness(0.55); } }
-  @keyframes asFound { 0%, 62% { opacity: 0; } 65%, 97% { opacity: 1; filter: brightness(0.55); } 100% { opacity: 0; filter: brightness(0.55); } }
-  @keyframes asCardReading { 0%, 40% { opacity: 0; transform: scale(0.85); } 44%, 60% { opacity: 1; transform: none; } 63%, 100% { opacity: 0; transform: none; } }
-  @keyframes asCardFound { 0%, 65% { opacity: 0; transform: translateY(-24px) scale(0.85); } 70%, 96% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
-  @media (prefers-reduced-motion: reduce) {
-    /* No loop: the end of the story, held still. */
-    .autoscan * { animation: none !important; }
-    .as-bank, .as-card-reading, .as-reading { opacity: 0; }
-    .as-found { opacity: 1; filter: brightness(0.55); }
-    .as-card-found { opacity: 1; }
-    .as-steps .s3 { background: white; color: var(--ink); }
-  }
+  .try-band .section-title { color: white; margin-bottom: 0; }
 
   /* The other screens, on their own band. */
   .showcase-band { background: var(--night); color: white; border-radius: 28px; padding: 48px 16px; }
@@ -559,22 +507,21 @@
 
   @media (max-width: 920px) {
     .hero { padding: 56px 22px 56px; border-radius: 28px; }
-    /* One column: the slip screen comes straight after the headline, ahead of the typing demo. */
+    /* One column: headline, then the store badges, then the app. */
     .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .hero-copy { display: contents; }
     .hero-badge { justify-self: start; }
-    .autoscan { order: 1; margin-bottom: 40px; }
-    .typing-demo { order: 2; margin-bottom: 30px; }
-    .hero .hero-buttons { order: 3; margin-bottom: 0; }
+    .try-band { grid-template-columns: minmax(0, 1fr); padding: 40px 24px; }
     .phone { width: 264px; transform: none; }
   }
   @media (max-width: 720px) {
     .hero-frame { padding: 6px 8px 0; }
     .hero { padding: 28px 18px 48px; border-radius: 24px; }
-    .hero-badge { margin-bottom: 16px; }
-    .hero h1 { margin-bottom: 14px; }
+    .hero-badge { margin-bottom: 16px; font-size: clamp(11px, 3.3vw, 13px); white-space: nowrap; }
+    .hero h1 { margin-bottom: 14px; font-size: clamp(32px, 10.6vw, 44px); }
     .hero p.lead { font-size: 16.5px; margin-bottom: 24px; }
     .typing-demo { padding: 14px; border-radius: 18px; }
+    .try-band { padding: 32px 16px; }
     .store-btn { flex: 1 1 150px; min-width: 0; }
   }
 
@@ -1087,12 +1034,12 @@
     <div class="hero-copy">
       <div class="hero-badge">
         <svg><use href="#i-wand"/></svg>
-        ใช้ได้บน iPhone, Android และ LINE
+        แอปจดรายจ่ายบน iPhone, Android และ LINE
       </div>
-      <h1>สแกนสลิป <span class="line2"><span class="nw">จดรายจ่าย</span><wbr><span class="nw">ให้เลย</span></span></h1>
+      <h1><span class="nw">เงินหายไปไหนหมด</span> <span class="line2 nw">ให้สลิปบอก</span></h1>
       <p class="lead">
-        บน iPhone สแกนจ่ายตามปกติ สลิปเซฟลงเครื่องอยู่แล้ว เปิด Budgy ก็ขึ้นให้เอง ส่วน Android เลือกรูปสลิป แล้ว AI อ่านให้
-        <span class="lead-note">อ่านได้ทุกธนาคารหลักของไทย · ฟีเจอร์ Premium ลองได้ในช่วงทดลอง 14 วัน</span>
+        เลือกสลิปที่จ่ายไปแล้ว Budgy จดและแยกหมวดให้ เห็นเลยว่าเดือนนี้หมดไปกับอะไร
+        <span class="lead-note">เริ่มใช้ฟรี · อ่านสลิปได้ทุกธนาคารหลักของไทย</span>
       </p>
       <div class="hero-buttons" id="download">
         <a href="https://apps.apple.com/app/budgy/id6756961804" class="store-btn" aria-label="Download Budgy on the App Store">
@@ -1104,50 +1051,10 @@
           <div><small>Get it on</small><strong>Google Play</strong></div>
         </a>
       </div>
-      <div class="typing-demo" id="typingDemo">
-        <div class="demo-title">
-          <span>ไม่มีสลิป? พิมพ์เอาก็ได้</span>
-          <span class="live">ตอบทันที</span>
-        </div>
-        <div class="input-row">
-          <div class="input-icon"><svg><use href="#i-wand"/></svg></div>
-          <input id="typingInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
-                 enterkeyhint="done" maxlength="60" placeholder="เช่น ข้าวมันไก่ 50"
-                 aria-label="พิมพ์รายจ่ายเพื่อลองให้ AI จัดหมวดหมู่">
-        </div>
-        <svg class="arrow"><use href="#i-arrow-down"/></svg>
-        <div class="result" id="typingResult" aria-live="polite">
-          <div class="result-tag" id="resultTag"><svg><use href="#i-coffee"/></svg></div>
-          <span id="resultText">อาหาร & เครื่องดื่ม · ฿85</span>
-        </div>
-        <div class="demo-chips" id="demoChips" aria-label="ตัวอย่างให้ลอง">
-          <button type="button" class="demo-chip" data-text="ชาไข่มุก 65">ชาไข่มุก 65</button>
-          <button type="button" class="demo-chip" data-text="BTS 42">BTS 42</button>
-          <button type="button" class="demo-chip" data-text="Netflix 419">Netflix 419</button>
-          <button type="button" class="demo-chip" data-text="ค่าไฟ 1,200">ค่าไฟ 1,200</button>
-          <button type="button" class="demo-chip" data-text="หมูกระทะกับเพื่อน 1,240">หมูกระทะกับเพื่อน 1,240</button>
-        </div>
-        <div class="demo-note">ตัวอย่างแบบย่อบนเว็บ — ในแอป AI เข้าใจชื่อร้าน เมนู และบริการในไทยได้กว้างกว่านี้ และเรียนรู้จากที่คุณแก้</div>
-      </div>
-    </div>
-    <div class="autoscan" id="autoScan" role="img" aria-label="สแกนจ่ายตามปกติ สลิปเซฟลงเครื่อง เปิด Budgy แล้วรายการขึ้นรอให้ลงบัญชี">
-      <ol class="as-steps" aria-hidden="true">
-        <li class="s1">สแกนจ่าย</li>
-        <li class="s2">เปิด Budgy</li>
-        <li class="s3">ขึ้นเอง</li>
-      </ol>
-      <div class="phone auto-phone" aria-hidden="true">
-        <div class="auto-screen">
-          <div class="as-bank">
-          <div class="as-slip a"><div class="as-band"><img src="assets/banks/kbank.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿450.00</b><span>ร้านกาแฟ บ้านสวน</span></div></div>
-          <div class="as-slip b"><div class="as-band"><img src="assets/banks/scb.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿1,200.00</b><span>เซเว่น อีเลฟเว่น</span></div></div>
-          <div class="as-slip c"><div class="as-band"><img src="assets/banks/bbl.png" alt="">โอนเงินสำเร็จ<em>เซฟแล้ว</em></div><div class="as-body"><b>฿89.00</b><span>ร้านข้าวแกง</span></div></div>
           </div>
-          <img class="as-shot as-reading" src="assets/screens/th-auto-reading.png?v=77bb90a3" alt="">
-          <img class="as-shot as-found" src="assets/screens/th-auto-found.png?v=d034af17" alt="">
-        </div>
-        <img class="as-card as-card-reading" src="assets/screens/th-auto-reading-card.png?v=599357c3" alt="">
-        <img class="as-card as-card-found" src="assets/screens/th-auto-found-card.png?v=db1b75b8" alt="">
+    <div class="hero-phone" id="heroPhone">
+      <div class="phone">
+        <img src="assets/screens/th-01-home.png?v=2037a5fa" width="600" height="1416" alt="หน้าแรกของ Budgy บอกว่าเดือนนี้ใช้เงินไปเท่าไร และหมดไปกับหมวดไหนกี่เปอร์เซ็นต์">
       </div>
     </div>
   </div>
@@ -1179,7 +1086,7 @@
       <ul class="slip-facts">
         <li><svg><use href="#i-check"/></svg> ถ้ายอดและวันที่ตรงกับรายการที่คุณพิมพ์ไว้แล้ว แอปจะถามก่อนว่าจะรวมหรือแยก</li>
         <li><svg><use href="#i-check"/></svg> ไม่ต้องให้รหัสหรือเชื่อมบัญชีธนาคาร ใช้แค่รูปที่คุณอนุญาตหรือเลือกเอง</li>
-        <li><svg><use href="#i-check"/></svg> สแกนสลิปเป็นฟีเจอร์ Premium บัญชีใหม่ใช้ได้ไม่จำกัดตลอดช่วงทดลอง 14 วัน</li>
+        <li><svg><use href="#i-check"/></svg> เริ่มสแกนสลิปได้ฟรี ส่วนการหาสลิปให้เองบน iPhone เป็นของ Premium บัญชีใหม่ลองได้ 14 วัน</li>
       </ul>
     </div>
     <div class="slip-stage" id="slipStage" aria-hidden="true">
@@ -1232,6 +1139,40 @@
   </div>
 </section>
 
+<!-- TRY TYPING -->
+<section class="section" id="try">
+  <div class="wrap">
+    <div class="try-band">
+      <h2 class="section-title">ไม่มีสลิป<br>พิมพ์เอาก็ได้</h2>
+      <div class="typing-demo" id="typingDemo">
+      <div class="demo-title">
+        <span>ลองพิมพ์รายจ่ายดู</span>
+        <span class="live">ตอบทันที</span>
+      </div>
+      <div class="input-row">
+        <div class="input-icon"><svg><use href="#i-wand"/></svg></div>
+        <input id="typingInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"
+               enterkeyhint="done" maxlength="60" placeholder="เช่น ข้าวมันไก่ 50"
+               aria-label="พิมพ์รายจ่ายเพื่อลองให้ AI จัดหมวดหมู่">
+      </div>
+      <svg class="arrow"><use href="#i-arrow-down"/></svg>
+      <div class="result" id="typingResult" aria-live="polite">
+        <div class="result-tag" id="resultTag"><svg><use href="#i-coffee"/></svg></div>
+        <span id="resultText">อาหาร & เครื่องดื่ม · ฿85</span>
+      </div>
+      <div class="demo-chips" id="demoChips" aria-label="ตัวอย่างให้ลอง">
+        <button type="button" class="demo-chip" data-text="ชาไข่มุก 65">ชาไข่มุก 65</button>
+        <button type="button" class="demo-chip" data-text="BTS 42">BTS 42</button>
+        <button type="button" class="demo-chip" data-text="Netflix 419">Netflix 419</button>
+        <button type="button" class="demo-chip" data-text="ค่าไฟ 1,200">ค่าไฟ 1,200</button>
+        <button type="button" class="demo-chip" data-text="หมูกระทะกับเพื่อน 1,240">หมูกระทะกับเพื่อน 1,240</button>
+      </div>
+      <div class="demo-note">ตัวอย่างแบบย่อบนเว็บ — ในแอป AI เข้าใจชื่อร้าน เมนู และบริการในไทยได้กว้างกว่านี้ และเรียนรู้จากที่คุณแก้</div>
+    </div>
+    </div>
+  </div>
+</section>
+
 <!-- SCREENS -->
 <section class="section showcase" id="screens">
   <div class="wrap">
@@ -1245,7 +1186,7 @@
             <img class="phone-img" src="assets/screens/th-02-ai-chat.png?v=e2df8d60" alt="ผู้ช่วย AI" loading="lazy">
             <img class="phone-img" src="assets/screens/th-10-split-bill.png?v=e0d159b0" alt="หารบิลกับเพื่อน" loading="lazy">
             <img class="phone-img" src="assets/screens/th-04-budgets.png?v=5a28c2f9" alt="งบประมาณ" loading="lazy">
-            <img class="phone-img" src="assets/screens/th-01-home.png?v=39563bca" alt="หน้าแรก Budgy" loading="lazy">
+            <img class="phone-img" src="assets/screens/th-01-home.png?v=2037a5fa" alt="หน้าแรก Budgy" loading="lazy">
             <img class="phone-img" src="assets/screens/th-11-goals.png?v=003f7971" alt="เป้าหมายการออม" loading="lazy">
             <img class="phone-img" src="assets/screens/th-12-net-worth.png?v=9a940b52" alt="ภาพรวมการเงินและมูลค่าสุทธิ" loading="lazy">
             <img class="phone-img" src="assets/screens/th-09-statement.png?v=beaafa3b" alt="นำเข้า Statement PDF" loading="lazy">
@@ -1274,7 +1215,7 @@
     <div class="feat-list">
       <article class="feat-item f2">
         <div class="feat-icon" style="--c1:#0369A1;--c2:#7C3AED"><svg><use href="#i-wand"/></svg></div>
-        <div><h3>สแกนจ่ายแล้ว ขึ้นเอง</h3><p>สลิปเซฟลงเครื่องอยู่แล้ว บน iPhone เปิด Budgy ก็เจอให้เอง ส่วน Android เลือกรูปสลิป (ฟีเจอร์ Premium)</p></div>
+        <div><h3>สแกนจ่ายแล้ว ขึ้นเอง</h3><p>สลิปเซฟลงเครื่องอยู่แล้ว บน iPhone เปิด Budgy ก็เจอให้เอง (Premium) หรือเลือกรูปสลิปเองได้ ทั้ง iPhone และ Android</p></div>
       </article>
       <article class="feat-item f1">
         <div class="feat-icon"><svg><use href="#i-cpu"/></svg></div>
@@ -1405,6 +1346,7 @@
           <li><svg><use href="#i-check"/></svg> รายการไม่จำกัด</li>
           <li><svg><use href="#i-check"/></svg> AI 30 ครั้ง/เดือน</li>
           <li><svg><use href="#i-check"/></svg> งบประมาณ 5 รายการ</li>
+          <li><svg><use href="#i-check"/></svg> สแกนสลิปธนาคาร (มีโควตารายเดือน)</li>
           <li><svg><use href="#i-check"/></svg> สแกนใบเสร็จ 5 ครั้ง</li>
           <li><svg><use href="#i-check"/></svg> เป้าหมาย 3 รายการ</li>
           <li><svg><use href="#i-check"/></svg> ใช้บน iOS, Android และ LINE</li>
@@ -1422,7 +1364,7 @@
         <a href="#download" class="price-cta">เลือก Premium</a>
         <ul>
           <li><svg><use href="#i-check"/></svg> ไม่จำกัดทุกฟีเจอร์</li>
-          <li><svg><use href="#i-check"/></svg> สแกนสลิปและนำเข้า Statement</li>
+          <li><svg><use href="#i-check"/></svg> สแกนสลิปและนำเข้า Statement ไม่จำกัด</li>
           <li><svg><use href="#i-check"/></svg> วางแผนการเงินเต็มรูปแบบ</li>
           <li><svg><use href="#i-check"/></svg> AI Icons สั่งสร้างเอง</li>
           <li><svg><use href="#i-check"/></svg> Export CSV ไม่จำกัด</li>

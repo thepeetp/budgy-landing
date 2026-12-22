@@ -91,30 +91,46 @@ test('showcase screenshots match the phone screen ratio, so the frame crops noth
   }
 });
 
-test('slip scan leads the hero', () => {
-  // The owner's call on 2026-12-10: slip scanning is the main thing the site promotes.
+test('the first screen opens with the question and answers it with a slip', () => {
+  // Owner, 2026-12-22: the page was confusing because it opened with how (scan a slip), not with what
+  // the visitor gets. Slip scanning still leads (owner, 2026-12-10), as the answer to the question.
   const h1 = html.match(/<h1>([\s\S]*?)<\/h1>/)[1];
-  assert.match(h1, /สแกนสลิป/);
-  // Auto-scan is the hero visual (not an inbox list, which reads as an import), and the
-  // screenshot carousel lives further down the page.
+  assert.match(h1, /เงินหายไปไหนหมด[\s\S]*สลิป/);
   const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('<!-- BANKS -->'));
-  assert.ok(hero.includes('id="autoScan"'), 'the auto-scan animation left the hero');
+  assert.ok(hero.includes('id="heroPhone"'), 'the app screen left the hero');
   assert.ok(!hero.includes('phone-img'), 'the screenshot carousel is back in the hero');
+  assert.ok(!hero.includes('id="typingDemo"'), 'the typing demo is back in the hero: one message there');
   assert.ok(!/statement/i.test(hero), 'statement import is a different feature');
   for (const [, src, v] of hero.matchAll(/src="(assets\/screens\/[^"?]+)\?v=(\w+)"/g)) {
     const md5 = require('node:crypto').createHash('md5').update(fs.readFileSync(path.join(__dirname, '..', src))).digest('hex');
     assert.equal(v, md5.slice(0, 8), `${src}: set ?v=${md5.slice(0, 8)}`);
   }
-  // The paid gate stays next to the claim.
-  assert.match(html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1], /Premium/);
+});
+
+test('the shared link promises what the first screen says', () => {
+  const title = html.match(/<meta property="og:title" content="([^"]*)"/)[1];
+  assert.match(title, /เงินหายไปไหนหมด ให้สลิปบอก/);
+  const images = [...html.matchAll(/(?:og|twitter):image" content="https:\/\/budgy\.life\/([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(images.length, 2);
+  for (const img of images) assert.ok(fs.existsSync(path.join(__dirname, '..', img)), `missing share card ${img}`);
+});
+
+test('slip scan is not sold as Premium-only, and no page counts the free slips', () => {
+  // Every free user can scan slips each month since 2026-12-12. Owner, 2026-12-22: do not say how many.
+  for (const file of ['index.html', 'guide/index.html', 'blog/slip-scanner-promptpay-thailand.html']) {
+    const page = fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+    const m = page.match(/สแกนสลิป(ธนาคาร)?เป็นฟีเจอร์(ของ)? *(<b>)?Premium|สแกนสลิปธนาคาร<\/td><td>ทดลอง|สแกนสลิปธนาคาร <span class="tier premium">|ฟรี *\d+ *สลิป|\d+ *สลิป(ต่อ|\/)เดือน/);
+    assert.equal(m, null, m && `${file}: "${m[0]}"`);
+  }
 });
 
 test('automatic slip finding is claimed for iPhone only', () => {
   // The released Android app reads no photo library; the user picks the slips (mobile/v1.26.41).
-  for (const m of [html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1],
-                   html.match(/<p class="section-desc">(โอนผ่าน[\s\S]*?)<\/p>/)[1]]) {
-    assert.match(m, /iPhone[\s\S]*Android[\s\S]*เลือกรูป/);
-  }
+  assert.match(html.match(/<p class="section-desc">(โอนผ่าน[\s\S]*?)<\/p>/)[1], /iPhone[\s\S]*Android[\s\S]*เลือกรูป/);
+  // The first screen speaks to every phone, so it says "pick a slip", which works on both.
+  const lead = html.match(/<p class="lead">([\s\S]*?)<\/p>/)[1];
+  assert.match(lead, /เลือกสลิป/);
+  assert.ok(!/ให้เอง|อัตโนมัติ/.test(lead), 'the first screen claims auto-finding for every phone');
   assert.ok(!html.includes('ตรวจเจอและลงรายการให้อัตโนมัติ'), 'the FAQ claims auto-finding for every phone');
 });
 
