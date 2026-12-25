@@ -12,7 +12,7 @@
     <div class="container">
         <div class="header">
             <h1>Privacy Policy</h1>
-            <p class="last-updated">Last updated: 22 December 2026</p>
+            <p class="last-updated">Last updated: 25 December 2026</p>
             <p class="last-updated"><a href="privacy-th.html" hreflang="th" lang="th">ภาษาไทย</a></p>
         </div>
 
@@ -34,7 +34,7 @@
                     <li>Next steps (Premium): when you act on a step Budgy worked out for you (take it, choose Not now, stop following it or close its result), the step's type, its figures, the names in it (such as a category, debt, account, goal or repeating charge) and the dates. That a step was on screen and what you did with it, including whether you kept to it, are also recorded as usage events, by type only.</li>
                     <li>Photo library (iPhone): if you allow it, the app searches your photo library on the device for transfer slips using on-device text and QR recognition. Photos that match neither slip words nor a QR code are not uploaded. On Android you pick the photos yourself.</li>
                     <li>Assistant: what you write to the assistant in the app or in our LINE Official Account, its replies, and notes it keeps about facts you told it (for example family, work, where you live, preferences and goals). You can ask it to forget a topic. There is no screen to review the notes yet.</li>
-                    <li>Subscription: your plan and status, and the store transaction details Apple or Google give us to confirm a purchase. Apple and Google take the payment; your card details never reach us.</li>
+                    <li>Subscription: your plan and status, any add-ons you bought and when each renews or ends, and the store transaction details Apple or Google give us to confirm a purchase. Apple and Google take the payment; your card details never reach us.</li>
                     <li>Usage and device: a random ID the app creates for your installation, with the screens and features you use, the time and the app version; device model, operating system, language and push notification token; crash reports and performance data; and install attribution from AppsFlyer (which campaign brought you, and device identifiers; on iPhone the advertising ID only if you allow tracking); on Android, when AppsFlyer finds no campaign, the source and campaign named in the link that led you to Google Play, which Google Play passes to the app.</li>
                     <li>Server logs: our servers record requests to keep the service running. Logs can contain your account ID and email address and are sent to our monitoring provider.</li>
                     <li>Messages to us: support messages, bug reports and feature requests.</li>
@@ -61,7 +61,7 @@
 
             <div class="section">
                 <h2>3. AI features, Google Gemini and OpenAI</h2>
-                <p>Budgy's AI features run on Google Gemini. The one exception is the icons Budgy draws automatically for entries you save, which go to OpenAI first and to Gemini if OpenAI cannot answer (see OpenAI and automatic icons below). At the date above, Google and OpenAI are the only AI providers Budgy uses.</p>
+                <p>Budgy's AI features run on Google Gemini. The exceptions are the icons Budgy draws automatically for entries you save and, if you have the “Unlimited AI icons” add-on, the icons you make yourself after your first 20 in a calendar month. These go to OpenAI first and to Gemini if OpenAI cannot answer (see OpenAI and automatic icons below). At the date above, Google and OpenAI are the only AI providers Budgy uses.</p>
                 <p><strong>What is sent to Gemini</strong></p>
                 <ul>
                     <li>The AI assistant (in the app and in our LINE Official Account): the message you write, earlier messages of the conversation, photos you attach and, so that it can answer, the records of yours that the question needs: amounts, dates, categories, item names, budgets, goals, debts, assets, the tax figures you saved, group and friend names, profile details such as birth date and financial goals, and the notes it has kept about you. With Premium it can also receive your current next step (section 2): when you ask what to do, when a step's button opens the assistant and sends its question for you, and as an earlier message after you tap “What should I do now?”, which Budgy's server answers without Gemini.</li>
@@ -80,7 +80,8 @@
                     <li>What is sent: Budgy's fixed drawing instructions and a short description of the item, which is the entry's name. A name that is not in English letters is first turned into a short English phrase by Gemini (for example, bottle of cooking oil), which is given the entry's category to choose the right meaning, and that phrase is sent. If that step fails, or the name is already in English letters, the name is sent as you wrote it.</li>
                     <li>What is not sent: Budgy adds no photo, amount, date, account detail, email address or user ID to the request. Names that look like a person's name (for example starting with นาย, นางสาว, Mr or Ms) or like an ID, a transfer reference or a date are not drawn automatically, and Budgy draws no more than about 10 new icons a day for one account this way. If you type a person's name or other personal details as an entry's name, those words are in the request.</li>
                     <li>If OpenAI cannot answer: the same description is sent to Gemini instead. If neither can, the entry keeps its category icon.</li>
-                    <li>Gemini only: icons you ask for yourself in the icon picker (generate, regenerate or personalise), icons for assets and debts, and any other icon request the app waits on are never sent to OpenAI.</li>
+                    <li>Gemini only: icons you ask for yourself in the icon picker (generate, regenerate or personalise), icons for assets and debts, and any other icon request the app waits on are never sent to OpenAI, except with the “Unlimited AI icons” add-on (next point).</li>
+                    <li>With the “Unlimited AI icons” add-on: the first 20 icons you make yourself in a calendar month are drawn by Gemini. From the 21st that month, each icon you make yourself (in the icon picker, from the assistant, or for an asset or debt) goes to OpenAI first and to Gemini if OpenAI cannot answer. The request carries the same fixed instructions and item description, and any words you typed to describe the icon. The check for names that look like a person's name and the daily limit above apply only to automatic icons.</li>
                 </ul>
                 <p><strong>How OpenAI handles it</strong></p>
                 <p>OpenAI's published API data page (developers.openai.com/api/docs/guides/your-data, read on 8 November 2026) says that data sent to the OpenAI API is not used to train or improve OpenAI models unless the customer explicitly opts in to share it, and that abuse monitoring logs, which can hold prompts and responses, are kept by default for up to 30 days, or longer where the law requires or where it is reasonably necessary to protect its services or others from harm. OpenAI's Services Agreement (cdn.openai.com/osa/openai-services-agreement.pdf, version 010126, read on 8 November 2026) says OpenAI will use customer content only as necessary to provide the service, comply with law, enforce its policies and prevent abuse, and will not use it to develop or improve the service unless the customer explicitly agrees. OpenAI may process data in other countries and can change its terms.</p>
@@ -93,11 +94,11 @@
                 <h2>4. Who receives your data</h2>
                 <ul>
                     <li>Google: Gemini (section 3), Firebase Authentication, Cloud Messaging for push notifications, Crashlytics, Performance Monitoring and Analytics, and Google Sign-In; on the budgy.life website, Google Analytics and Google Fonts (section 11).</li>
-                    <li>OpenAI: the short item description used to draw an icon automatically (section 3).</li>
+                    <li>OpenAI: the short item description used to draw an icon automatically and, with the “Unlimited AI icons” add-on, to draw icons you make yourself after your first 20 in a month, with any words you typed (section 3).</li>
                     <li>Amazon Web Services: our servers, database and file storage, in Singapore.</li>
                     <li>Cloudflare: the network that carries traffic between the app and our servers and delivers budgy.life and pay.budgy.life, so it receives your IP address and what each request contains. It also measures how fast website pages load (section 11).</li>
                     <li>Grafana Labs: monitoring of server logs and performance.</li>
-                    <li>AppsFlyer: install attribution and a few events (sign-in method, first slip scan, first entry, finishing onboarding, importing a statement, starting a trial or subscribing with the amount and currency). It may pass install and purchase events to the ad platform that ran a campaign.</li>
+                    <li>AppsFlyer: install attribution and a few events (sign-in method, first slip scan, first entry, finishing onboarding, importing a statement, starting a trial, subscribing or buying an add-on, with the amount and currency). It may pass install and purchase events to the ad platform that ran a campaign.</li>
                     <li>Sentry: error reports, where it is enabled in your version of the app.</li>
                     <li>Apple and Google: Sign in with Apple, App Store and Google Play purchases and subscription checks.</li>
                     <li>LINE and Meta: sign-in, and message delivery for our LINE Official Account.</li>
